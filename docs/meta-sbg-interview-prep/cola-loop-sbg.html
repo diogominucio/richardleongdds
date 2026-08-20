@@ -1,0 +1,494 @@
+<title>Cola do Loop SBG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --paper:      #EEF0F1;
+  --surface:    #FFFFFF;
+  --surface-2:  #F6F7F8;
+  --ink:        #16191C;
+  --ink-2:      #4A5157;
+  --ink-3:      #747C83;
+  --rule:       #D9DDE0;
+  --rule-soft:  #E7EAEC;
+  --s1: #A4432B;   /* Execution  */
+  --s2: #17627B;   /* Analysis   */
+  --s3: #3E4E9E;   /* SQL        */
+  --s4: #6E4B86;   /* Ideation   */
+  --warn:       #8A5A00;
+  --shadow:     0 1px 2px rgba(20,25,30,.06), 0 6px 20px -12px rgba(20,25,30,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:     #101315;
+    --surface:   #191D20;
+    --surface-2: #21262A;
+    --ink:       #E9ECEE;
+    --ink-2:     #B0B7BC;
+    --ink-3:     #858D93;
+    --rule:      #2E353A;
+    --rule-soft: #242A2E;
+    --s1: #E1795C;
+    --s2: #5EAEC8;
+    --s3: #8B9AE8;
+    --s4: #B694CE;
+    --warn:      #D9A54A;
+    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:     #101315;
+  --surface:   #191D20;
+  --surface-2: #21262A;
+  --ink:       #E9ECEE;
+  --ink-2:     #B0B7BC;
+  --ink-3:     #858D93;
+  --rule:      #2E353A;
+  --rule-soft: #242A2E;
+  --s1: #E1795C;
+  --s2: #5EAEC8;
+  --s3: #8B9AE8;
+  --s4: #B694CE;
+  --warn:      #D9A54A;
+  --shadow:    0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.15rem 5rem; }
+
+/* ---------- topo ---------- */
+.masthead {
+  display: flex; flex-direction: column; gap: .35rem;
+  padding: 2.4rem 0 1.5rem;
+}
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1 {
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-weight: 600; font-size: clamp(2rem, 7vw, 2.9rem);
+  line-height: 1.05; letter-spacing: -.015em; margin: 0;
+  text-wrap: balance;
+}
+.dek { color: var(--ink-2); margin: .4rem 0 0; max-width: 34rem; }
+
+/* ---------- navegação por sessão ---------- */
+nav.sessions {
+  position: sticky; top: 0; z-index: 20;
+  margin: 0 -1.15rem; padding: .55rem 1.15rem;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule-soft);
+  overflow-x: auto; scrollbar-width: none;
+}
+nav.sessions::-webkit-scrollbar { display: none; }
+.chips { display: flex; gap: .45rem; min-width: max-content; }
+.chip {
+  display: flex; flex-direction: column; gap: .05rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--surface); color: var(--ink-2);
+  padding: .42rem .7rem .46rem; cursor: pointer;
+  font: inherit; text-align: left;
+  border-top: 2px solid var(--hue);
+  transition: background .12s ease, color .12s ease;
+}
+.chip .t {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .74rem; font-weight: 600; color: var(--hue);
+  font-variant-numeric: tabular-nums;
+}
+.chip .n { font-size: .82rem; font-weight: 500; white-space: nowrap; }
+.chip[aria-selected="true"] { background: var(--hue); border-color: var(--hue); color: #fff; }
+.chip[aria-selected="true"] .t { color: rgba(255,255,255,.82); }
+.chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- blocos ---------- */
+section { margin-top: 2.1rem; }
+section[hidden] { display: none; }
+
+.panel { animation: rise .22s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+
+h2 {
+  font-family: Fraunces, Georgia, serif; font-weight: 600;
+  font-size: 1.45rem; line-height: 1.15; letter-spacing: -.01em;
+  margin: 0 0 .2rem; text-wrap: balance;
+}
+.slug {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--hue, var(--ink-3)); margin-bottom: .5rem;
+}
+h3 {
+  font-size: .78rem; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin: 1.7rem 0 .55rem;
+  padding-bottom: .3rem; border-bottom: 1px solid var(--rule-soft);
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: 4px; padding: 1.1rem 1.15rem; box-shadow: var(--shadow);
+}
+.card + .card { margin-top: .7rem; }
+
+ul, ol { margin: .5rem 0; padding-left: 1.15rem; }
+li { margin: .32rem 0; }
+li::marker { color: var(--ink-3); }
+p { margin: .55rem 0; }
+strong { font-weight: 600; }
+em { font-style: normal; color: var(--ink-2); font-family: Fraunces, Georgia, serif; }
+
+code, .mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .86em;
+  background: var(--surface-2); border: 1px solid var(--rule-soft);
+  border-radius: 3px; padding: .08em .34em;
+}
+
+/* sequência de passos: só onde a ordem importa de verdade */
+ol.flow { list-style: none; padding: 0; margin: .6rem 0; counter-reset: step; }
+ol.flow li {
+  counter-increment: step; position: relative;
+  padding-left: 2.1rem; margin: .5rem 0;
+}
+ol.flow li::before {
+  content: counter(step); position: absolute; left: 0; top: .12rem;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--surface-2); border: 1px solid var(--rule);
+  font-family: "IBM Plex Mono", monospace; font-size: .76rem;
+  color: var(--hue, var(--ink-2)); font-weight: 600;
+}
+
+/* falas prontas */
+.say {
+  border-left: 2px solid var(--hue, var(--ink-3));
+  padding: .1rem 0 .1rem .85rem; margin: .8rem 0;
+  color: var(--ink-2);
+}
+.say q { font-family: Fraunces, Georgia, serif; font-size: 1.02em; quotes: '"' '"'; }
+
+/* checklist tocável */
+.check { list-style: none; padding: 0; margin: .5rem 0; }
+.check li { margin: 0; border-bottom: 1px solid var(--rule-soft); }
+.check li:last-child { border-bottom: 0; }
+.check label {
+  display: flex; gap: .7rem; align-items: flex-start;
+  padding: .6rem .1rem; cursor: pointer; min-height: 2.6rem;
+}
+.check input { margin-top: .35rem; width: 1.05rem; height: 1.05rem; accent-color: var(--hue, var(--ink)); flex: none; }
+.check input:checked + span { color: var(--ink-3); text-decoration: line-through; }
+
+/* histórias STAR */
+.stories { display: grid; gap: .4rem; margin: .6rem 0; }
+.story {
+  display: grid; grid-template-columns: 1.6rem 1fr; gap: .7rem;
+  align-items: baseline; padding: .45rem 0;
+  border-bottom: 1px dotted var(--rule);
+}
+.story:last-child { border-bottom: 0; }
+.story .num {
+  font-family: "IBM Plex Mono", monospace; font-size: .8rem;
+  color: var(--hue); font-weight: 600;
+}
+.story .blank {
+  display: block; border-bottom: 1px solid var(--rule);
+  height: 1.15rem; margin-bottom: .18rem;
+}
+.story .cap { font-size: .8rem; color: var(--ink-3); }
+
+/* tempo do STAR */
+.beats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem; margin: .7rem 0; }
+.beat {
+  background: var(--surface-2); border: 1px solid var(--rule-soft);
+  border-radius: 3px; padding: .5rem .45rem; text-align: center;
+}
+.beat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 1.2rem; color: var(--hue); }
+.beat span { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+
+.alert {
+  background: color-mix(in srgb, var(--warn) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warn) 32%, var(--rule));
+  border-radius: 4px; padding: .8rem .95rem; margin: .8rem 0;
+  color: var(--ink);
+}
+.alert b { color: var(--warn); }
+
+footer {
+  margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+  color: var(--ink-3); font-size: .85rem;
+}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <div class="eyebrow">Meta · Scaled Business Growth · 24–25 ago · America/Phoenix</div>
+  <h1>Cola do loop</h1>
+  <p class="dek">A versão de bolso. Abra só a aba da entrevista que vem agora — nada mais. O guia completo está no repositório.</p>
+</header>
+
+<nav class="sessions" aria-label="Sessões do loop">
+  <div class="chips" role="tablist">
+    <button class="chip" role="tab" aria-selected="true"  aria-controls="p-pre" id="c-pre" style="--hue: var(--ink-2)"><span class="t">11:15</span><span class="n">Antes de tudo</span></button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-s1"  id="c-s1"  style="--hue: var(--s1)"><span class="t">SEG 12:00</span><span class="n">Execution</span></button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-s2"  id="c-s2"  style="--hue: var(--s2)"><span class="t">SEG 13:00</span><span class="n">Analysis</span></button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-s3"  id="c-s3"  style="--hue: var(--s3)"><span class="t">SEG 14:00</span><span class="n">SQL</span></button>
+    <button class="chip" role="tab" aria-selected="false" aria-controls="p-s4"  id="c-s4"  style="--hue: var(--s4)"><span class="t">TER 12:00</span><span class="n">Ideation</span></button>
+  </div>
+</nav>
+
+<!-- ============ ANTES DE TUDO ============ -->
+<section id="p-pre" class="panel" role="tabpanel" aria-labelledby="c-pre" style="--hue: var(--ink-2)">
+  <div class="slug">45 minutos antes da primeira</div>
+  <h2>Setup e as sete regras</h2>
+
+  <h3>Mesa</h3>
+  <div class="card">
+    <ul class="check">
+      <li><label><input type="checkbox"><span>Zoom aberto e <strong>screen share testado</strong> — o setup leva alguns minutos</span></label></li>
+      <li><label><input type="checkbox"><span><strong>Filtro e fundo virtual desligados.</strong> É regra explícita deles</span></label></li>
+      <li><label><input type="checkbox"><span>CoderPad aberto numa aba, já logado</span></label></li>
+      <li><label><input type="checkbox"><span>Água na mesa, celular no silencioso, notificações do computador off</span></label></li>
+      <li><label><input type="checkbox"><span>Papel e caneta para desenhar a árvore de métricas enquanto fala</span></label></li>
+      <li><label><input type="checkbox"><span>Nenhuma IA aberta — exceto o assistente do CoderPad na de SQL</span></label></li>
+    </ul>
+  </div>
+
+  <h3>Vale para as quatro</h3>
+  <div class="card">
+    <ol class="flow">
+      <li><strong>Estruture antes de responder.</strong> Pedir um minuto é permitido e recomendado.</li>
+      <li><strong>Diga o plano antes de executá-lo.</strong> <em>“Here's how I'd approach this…”</em></li>
+      <li><strong>“Eu”, não “nós”</strong>, ao descrever o que você fez.</li>
+      <li><strong>Todo número tem um “so what”.</strong> Não pare no número.</li>
+      <li><strong>Não sabe? Diga a premissa.</strong> Nunca invente com confiança.</li>
+      <li><strong>Feche em três frases:</strong> o que está acontecendo, o que fazer, o que ainda não sei.</li>
+      <li><strong>Pergunta não é correção.</strong> <em>“If we ask questions it doesn't mean you are going down the wrong path.”</em></li>
+    </ol>
+  </div>
+
+  <h3>Nos 15 minutos entre uma e outra</h3>
+  <div class="card">
+    <p>Levante da cadeira. Ande. Beba água. <strong>Não revise nada nos primeiros 10 minutos</strong> — o cansaço vem de não desligar, não de não saber. Nos últimos 3, leia só a aba da próxima.</p>
+    <p>Se uma correr mal, ela acabou. São quatro avaliadores independentes e o próximo não sabe de nada. Feche a aba mentalmente.</p>
+  </div>
+
+  <h3>Quando travar</h3>
+  <div class="card">
+    <div class="say"><q>I don't know how that works at Meta today — I'll assume X because Y, correct me if that's off.</q></div>
+    <div class="say"><q>Let me take a minute to structure this.</q></div>
+    <div class="say"><q>Let me step back and summarize: I've established A and B, and the open question is C.</q></div>
+    <p>Errou uma conta? <em>“That's wrong — let me redo it.”</em> E refaça. Sem pedir desculpa três vezes. Silêncio de 5 a 10 segundos pensando é profissional; preencher com barulho não é.</p>
+  </div>
+</section>
+
+<!-- ============ EXECUTION ============ -->
+<section id="p-s1" class="panel" role="tabpanel" aria-labelledby="c-s1" hidden style="--hue: var(--s1)">
+  <div class="slug">Segunda, 12:00 · Victoria B.</div>
+  <h2>Execution Influence &amp; Marketing Depth</h2>
+
+  <h3>O relógio do STAR</h3>
+  <div class="card">
+    <div class="beats">
+      <div class="beat"><b>15s</b><span>Situation</span></div>
+      <div class="beat"><b>15s</b><span>Task</span></div>
+      <div class="beat"><b>60s</b><span>Action</span></div>
+      <div class="beat"><b>30s</b><span>Result</span></div>
+    </div>
+    <p><strong>Dois minutos no total.</strong> Quase todo mundo leva quatro e perde o entrevistador antes do Result — que é a parte que importa. Todo Result tem um número.</p>
+  </div>
+
+  <h3>Suas oito histórias</h3>
+  <div class="card">
+    <div class="stories">
+      <div class="story"><span class="num">01</span><div><span class="blank"></span><span class="cap">impacto ponta a ponta</span></div></div>
+      <div class="story"><span class="num">02</span><div><span class="blank"></span><span class="cap">influência sem autoridade</span></div></div>
+      <div class="story"><span class="num">03</span><div><span class="blank"></span><span class="cap">discordância</span></div></div>
+      <div class="story"><span class="num">04</span><div><span class="blank"></span><span class="cap">resultado misto</span></div></div>
+      <div class="story"><span class="num">05</span><div><span class="blank"></span><span class="cap">ambiguidade</span></div></div>
+      <div class="story"><span class="num">06</span><div><span class="blank"></span><span class="cap">IA acelerou seu trabalho</span></div></div>
+      <div class="story"><span class="num">07</span><div><span class="blank"></span><span class="cap">IA errou, seu julgamento venceu</span></div></div>
+      <div class="story"><span class="num">08</span><div><span class="blank"></span><span class="cap">comunicação para públicos diferentes</span></div></div>
+    </div>
+  </div>
+
+  <h3>Pergunta situacional</h3>
+  <div class="card">
+    <p>Situacional não é STAR. Use sempre estes quatro tempos:</p>
+    <ol class="flow">
+      <li><strong>O que eu preciso saber primeiro</strong> — uma ou duas perguntas</li>
+      <li><strong>Como eu decidiria</strong> — o critério, explícito</li>
+      <li><strong>O que eu faria</strong> — a ação, em sequência</li>
+      <li><strong>Como eu saberia que estava errado</strong> — a ressalva</li>
+    </ol>
+  </div>
+
+  <div class="alert"><b>Não esqueça:</b> a história 07 — a vez em que você não confiou na IA — é citada literalmente no guia da Meta e quase ninguém prepara. É a sua chance de destoar.</div>
+</section>
+
+<!-- ============ ANALYSIS ============ -->
+<section id="p-s2" class="panel" role="tabpanel" aria-labelledby="c-s2" hidden style="--hue: var(--s2)">
+  <div class="slug">Segunda, 13:00 · Blair B. · CoderPad</div>
+  <h2>Analysis</h2>
+
+  <h3>A ordem, sempre a mesma</h3>
+  <div class="card">
+    <ol class="flow">
+      <li>Clarificar — duas ou três perguntas, não dez</li>
+      <li>Estruturar em voz alta antes de responder</li>
+      <li>Árvore de métricas</li>
+      <li>Priorizar dizendo qual dado decidiria</li>
+      <li>Desenhar a medição</li>
+      <li>Recomendar — ação, condição, e o que mudaria sua opinião</li>
+    </ol>
+  </div>
+
+  <h3>Árvore multiplicativa, nunca lista</h3>
+  <div class="card">
+    <p class="mono" style="display:block;padding:.7rem .8rem;line-height:1.7">resultado = base × taxa × taxa × valor médio</p>
+    <p>Lista de métricas é o que o candidato mediano faz. A árvore te dá de graça: onde olhar, quanto vale, e um vocabulário compartilhado para o resto da conversa.</p>
+  </div>
+
+  <h3>Experimento</h3>
+  <div class="card">
+    <p>hipótese · unidade de aleatorização · métrica primária · <strong>guardrails</strong> · MDE · duração · critério de decisão</p>
+    <div class="say"><q>Before running it, what lift would actually be worth shipping?</q></div>
+    <p>Sem A/B possível: <strong>geo holdout</strong> · switchback · diff-in-diff · synthetic control. Escolher o holdout de 2 semanas em vez do A/B perfeito de 8 <em>e explicar por quê</em> é a resposta que eles querem.</p>
+  </div>
+
+  <div class="alert"><b>Guardrails.</b> Todo programa de marketing tem um custo escondido: opt-out, fadiga de canal, canibalização. Esquecer isso é o erro mais comum desta entrevista.</div>
+</section>
+
+<!-- ============ SQL ============ -->
+<section id="p-s3" class="panel" role="tabpanel" aria-labelledby="c-s3" hidden style="--hue: var(--s3)">
+  <div class="slug">Segunda, 14:00 · Colin N. · CoderPad + AI Assistant</div>
+  <h2>AI-Native SQL</h2>
+
+  <h3>A ordem</h3>
+  <div class="card">
+    <ol class="flow">
+      <li>Escopo — não escreva SQL nos primeiros 5 minutos</li>
+      <li>Dimensionar a queda</li>
+      <li>Segmentar até isolar</li>
+      <li><strong>Checks de qualidade de dados</strong></li>
+      <li>O porquê</li>
+      <li>O “so what”</li>
+    </ol>
+  </div>
+
+  <h3>Dois reflexos</h3>
+  <div class="card">
+    <p>Antes de qualquer <code>JOIN</code>: <em>“what's the grain of this table?”</em></p>
+    <p>Antes de todo Run: <strong>diga o que você espera ver.</strong> Se o resultado não bater, você acabou de achar um bug — seu ou da IA.</p>
+  </div>
+
+  <h3>Checks de DQ, antes de concluir</h3>
+  <div class="card">
+    <ul>
+      <li>chave duplicada — <code>COUNT(*)</code> vs <code>COUNT(DISTINCT chave)</code></li>
+      <li>órfãos no join</li>
+      <li>partição vazia — um dia sem dado parece exatamente uma queda</li>
+      <li>timestamp impossível — evento antes do envio</li>
+      <li>janela final parcial</li>
+    </ul>
+  </div>
+
+  <h3>Quando a IA errar</h3>
+  <div class="card">
+    <p>Explique <strong>por que</strong> errou, não repromptar cego. Isso é critério avaliado, não acidente.</p>
+    <div class="say"><q>That's not right — it's joining on user_id and ds, which fans out the rows. The key has to be send_id. Let me fix it and check the row count comes back down.</q></div>
+  </div>
+
+  <div class="alert"><b>Achou uma causa? Procure a segunda.</b> Quase sempre há duas coisas acontecendo, e achar a segunda é o que diferencia. E cuidado com <code>ROWS BETWEEN n PRECEDING AND 1 PRECEDING</code>: não vaze o futuro para dentro do passado.</div>
+
+  <h3>Fechamento</h3>
+  <div class="card">
+    <p>Número → ação com dono → ressalva e o teste que resolveria. Nessa ordem, nos últimos três minutos.</p>
+  </div>
+</section>
+
+<!-- ============ IDEATION ============ -->
+<section id="p-s4" class="panel" role="tabpanel" aria-labelledby="c-s4" hidden style="--hue: var(--s4)">
+  <div class="slug">Terça, 12:00 · Autumn C. · CoderPad</div>
+  <h2>Growth Ideation</h2>
+
+  <h3>Abrir, depois fechar</h3>
+  <div class="card">
+    <p>Oito a doze ideias organizadas. Depois <strong>uma</strong> ideia desenvolvida até o fim. A transição é explícita:</p>
+    <div class="say"><q>That's my landscape. Let me pick one and take it all the way through — want the one I think is highest-value, or is there one you'd rather see?</q></div>
+  </div>
+
+  <h3>Anuncie o eixo antes de listar</h3>
+  <div class="card">
+    <p>funil · alavancas de crescimento · canal · segmento · <strong>fricção vs. motivação</strong></p>
+    <p>Ser sistemático é o que faz dez ideias parecerem análise em vez de brainstorm.</p>
+  </div>
+
+  <h3>As seis partes da profundidade</h3>
+  <div class="card">
+    <p>insight · mecânica · métrica com janela · teste · <strong>escala</strong> · risco</p>
+    <p>“Scaled” está no nome do time. Se a ideia precisa de curadoria manual, explique como automatizar — ou ela não é uma ideia para esse time.</p>
+  </div>
+
+  <h3>IA</h3>
+  <div class="card">
+    <p>Amarre a IA a uma <strong>restrição específica</strong> que ela remove — nunca “e podemos usar IA” no fim. E sempre diga o outro lado: onde o julgamento humano tem que liderar, porque em escala uma regra ruim atinge milhões antes de alguém notar.</p>
+  </div>
+
+  <div class="alert"><b>Invente números e diga que inventou.</b> O guia manda: <em>“state your assumption and why you think that is a valid assumption.”</em></div>
+</section>
+
+<footer>
+  <p>Guia completo, cases trabalhados e o dataset de prática do case de notificações: <code>docs/meta-sbg-interview-prep/</code> na branch <code>claude/meta-sbg-interview-prep-lh9nb7</code>.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  function show(tab) {
+    tabs.forEach(function (t) {
+      var painel = document.getElementById(t.getAttribute('aria-controls'));
+      var ativo = t === tab;
+      t.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      painel.hidden = !ativo;
+      if (ativo) {
+        painel.classList.remove('panel');
+        void painel.offsetWidth;
+        painel.classList.add('panel');
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var prox = tabs[(i + d + tabs.length) % tabs.length];
+      prox.focus(); show(prox);
+    });
+  });
+})();
+</script>
