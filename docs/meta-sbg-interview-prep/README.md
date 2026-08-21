@@ -30,6 +30,7 @@ do plano (ver [`06-cheatsheet-dia-da-entrevista.md`](06-cheatsheet-dia-da-entrev
 | [`02-analysis.md`](02-analysis.md) | Framework de case, árvore de métricas, design de experimento |
 | [`03-growth-ideation.md`](03-growth-ideation.md) | Como gerar ideias com estrutura e profundidade |
 | [`04-execution-influence.md`](04-execution-influence.md) | Banco de histórias STAR + perguntas prováveis |
+| [`07-star-do-diogo.md`](07-star-do-diogo.md) | Suas 8 histórias montadas a partir do currículo, com os gaps a tapar |
 | [`05-meta-b2b-contexto.md`](05-meta-b2b-contexto.md) | Produtos, métricas e vocabulário do mundo B2B da Meta |
 | [`06-cheatsheet-dia-da-entrevista.md`](06-cheatsheet-dia-da-entrevista.md) | Uma página para olhar 5 minutos antes de cada call |
 | [`practice/`](practice/) | Dataset DuckDB executável do case de notificações + exercícios |
