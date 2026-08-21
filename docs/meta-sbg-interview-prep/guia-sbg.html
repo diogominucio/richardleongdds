@@ -190,12 +190,13 @@ footer code { font-size:.82em; }
 <header class="masthead">
   <div class="eyebrow">Meta · Scaled Business Growth · 24–25 ago · America/Phoenix</div>
   <h1>Preparação para o loop</h1>
-  <p>Guia completo: plano de estudo, uma seção por entrevista com case trabalhado, contexto B2B e a cola do dia. Fonte em <code>docs/meta-sbg-interview-prep/</code>.</p>
+  <p>Guia completo: plano de estudo, suas histórias STAR montadas a partir do currículo, uma seção por entrevista com case trabalhado, contexto B2B e a cola do dia. Fonte em <code>docs/meta-sbg-interview-prep/</code>.</p>
 </header>
 
 <nav class="docs" aria-label="Seções do guia">
   <div class="chips" role="tablist">
 <button class="chip" role="tab" id="c-plano" aria-controls="p-plano" aria-selected="true" style="--hue: var(--ink-2)"><span class="n">Plano</span><span class="t">Quinta a terça</span></button>
+<button class="chip" role="tab" id="c-star" aria-controls="p-star" aria-selected="false" style="--hue: var(--s1)"><span class="n">Suas histórias</span><span class="t">Análise do currículo</span></button>
 <button class="chip" role="tab" id="c-exec" aria-controls="p-exec" aria-selected="false" style="--hue: var(--s1)"><span class="n">Execution</span><span class="t">Seg 12:00 · Victoria B.</span></button>
 <button class="chip" role="tab" id="c-analysis" aria-controls="p-analysis" aria-selected="false" style="--hue: var(--s2)"><span class="n">Analysis</span><span class="t">Seg 13:00 · Blair B.</span></button>
 <button class="chip" role="tab" id="c-sql" aria-controls="p-sql" aria-selected="false" style="--hue: var(--s3)"><span class="n">SQL</span><span class="t">Seg 14:00 · Colin N.</span></button>
@@ -349,6 +350,434 @@ com ⭐.</p>
   um assistente de IA ali para sintaxe.</li>
 <li>Ignorar o CoderPad até o dia. É o erro mais caro e o mais fácil de evitar.</li>
 </ul>
+</section>
+<section id="p-star" class="doc" role="tabpanel" aria-labelledby="c-star" style="--hue: var(--s1)" hidden>
+  <div class="slug">Análise do currículo</div>
+  <h1 class="doc-title">análise do currículo</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#star-leitura-r-pida-o-que-voc-tem">Leitura rápida: o que você tem</a></li><li><a href="#star-as-8-hist-rias">As 8 histórias</a></li><li><a href="#star-onde-cada-hist-ria-entra">Onde cada história entra</a></li><li><a href="#star-por-que-essa-vaga-montada-com-o-seu-mate">&quot;Por que essa vaga?&quot; — montada com o seu material</a></li><li><a href="#star-n-meros-para-ter-na-ponta-da-l-ngua">Números para ter na ponta da língua</a></li><li><a href="#star-checklist-at-sexta">Checklist até sexta</a></li></ul></nav>
+<p>Este documento foi montado a partir dos seus dois currículos (a versão geral de
+Nova York e a versão longa). Ele faz três coisas: lê o seu material com os olhos
+do avaliador da Meta, transforma as linhas do currículo em histórias STAR
+prontas, e diz honestamente onde estão os buracos.</p>
+<blockquote>
+<p><strong>Como usar:</strong> os rascunhos abaixo são meus, montados a partir de bullets de
+currículo — eu não sei os detalhes. Onde escrevi <code>⟨confirmar⟩</code>, você precisa
+preencher com o que aconteceu de verdade. Uma história STAR com um detalhe
+inventado desmorona no primeiro follow-up, e o guia da Meta avisa que vai ter
+follow-up: <em>"Expect your ideas to be challenged."</em></p>
+</blockquote>
+<hr />
+<h2 id="star-leitura-r-pida-o-que-voc-tem">Leitura rápida: o que você tem</h2>
+<h3>Três ativos que encaixam quase perfeitamente</h3>
+<p><strong>1. O teste de incrementalidade em CTV é a sua melhor história — de longe.</strong>
+Seis DMAs, geo-holdout, StackAdapt, +28pp de lift versus controle, e o resultado
+virou o <strong>padrão de avaliação</strong> para canais emergentes. Isso é literalmente o que
+a entrevista de Analysis pede: <em>"Builds measurement plans and experiments to test
+the effectiveness of a marketing campaign."</em> E a parte de "virou o padrão" é uma
+história de influência, não só de análise. Use ela nas duas entrevistas.</p>
+<p><strong>2. Você já fez marketing em escala para donos de pequenos negócios.</strong> Isso não
+está óbvio no currículo e é o encaixe mais importante do loop inteiro. No
+Santander você desenhou plano de incentivo mirando <strong>donos de varejo</strong> e cresceu
+200% a receita desse grupo, e trabalhou o funil de aquisição de <strong>maquininhas de
+POS</strong> (+20%). Vender maquininha para lojista é exatamente o mesmo problema que a
+Meta tem: milhões de negócios pequenos, ticket baixo, sem toque humano, canal
+próprio e mídia fazendo o trabalho todo. <strong>Essa é a sua ponte para "Scaled
+Business Growth", e você precisa dizê-la em voz alta</strong> — senão o entrevistador
+vai te ler como um marketer de DTC consumidor.</p>
+<p><strong>3. Você já rodou o case da entrevista de SQL na vida real.</strong> No Itaú você
+entregou ~1 milhão de notificações personalizadas via Adobe Mobile Services. Na
+SelectBlinds você construiu um <strong>agente de detecção de anomalias em Google Ads
+com Claude Code e BigQuery</strong>. A entrevista de AI-Native SQL é: "as notificações
+caíram, investigue, usando IA". Você tem as duas metades disso no currículo. Diga
+isso na abertura da entrevista de SQL — muda a moldura de "candidato sendo
+testado" para "profissional que já fez isso".</p>
+<h3>Onde você é forte de um jeito raro</h3>
+<ul>
+<li><strong>Analytics de verdade, não analytics de PowerPoint.</strong> SAS, SQL, BigQuery,
+  GA4, Adobe Analytics, DMP/CDP. Quinze anos disso. A maioria dos candidatos de
+  marketing trava na entrevista de SQL; você não deveria.</li>
+<li><strong>Margem, não ROAS.</strong> O framework de Shopping/PMax baseado em margem — sair de
+  ROAS agregado para lucratividade por SKU, com 299% de ROAS alvo, 123% de
+  breakeven, $458 de AOV, 5,6x LTV:CAC. Isso é raciocínio de árvore de métricas
+  aplicado a dinheiro real. É a sua credencial de "Data-Driven Prioritization".</li>
+<li><strong>Cross-funcional para valer.</strong> Marketing, Finance, Merchandising, Product,
+  Technology, agências, e em dois países. A entrevista da Victoria é exatamente
+  sobre isso.</li>
+<li><strong>Você é o cliente da Meta.</strong> Você gerencia mídia paga em Meta, TikTok, Google
+  para um negócio de $140M+. Você sabe onde a ferramenta deles atrita. Isso é um
+  ativo que pouquíssimos candidatos têm — use com cuidado (crítica construtiva,
+  não reclamação).</li>
+</ul>
+<h3>Três riscos de posicionamento</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Risco</th>
+<th>Como o entrevistador pode ler</th>
+<th>O que você diz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DTC/consumidor, não B2B</strong></td>
+<td>"Ele vende persiana para consumidor final, não programa para milhões de negócios"</td>
+<td>Puxe Santander (POS, incentivo a lojistas), MUBB (consultoria a SMBs em dois países) e Simplex (clientes enterprise multi-mercado). Você trabalhou <strong>os dois lados</strong> do balcão</td>
+</tr>
+<tr>
+<td><strong>Escala medida em dólares, não em número de negócios</strong></td>
+<td>"$140M é grande, mas não é 'milhões de negócios'"</td>
+<td>Reenquadre escala como <strong>automação e alcance sem toque humano</strong>: 1M de notificações personalizadas, agentes rodando sozinhos, campanhas multi-mercado. Escala é o custo marginal, não o orçamento</td>
+</tr>
+<tr>
+<td><strong>Muito hands-on, pouco "programa"</strong></td>
+<td>"Ele otimiza campanha, não desenha programa"</td>
+<td>O framework de margem e o padrão de incrementalidade <strong>são programas</strong> — você mudou como a empresa decide, não só o que ela gasta. Conte assim</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Dois buracos que você precisa tapar antes de segunda</h3>
+<ol>
+<li><strong>Nenhuma história de fracasso ou resultado misto.</strong> Currículo não tem — é a
+   natureza do documento. Mas a Victoria vai perguntar, porque "Resilience &amp;
+   Adaptability" é critério avaliado. Ver a história 04 abaixo.</li>
+<li><strong>Nenhuma história de "a IA errou e meu julgamento corrigiu".</strong> Você tem muita
+   história de IA funcionando. Precisa de uma do outro lado, e o guia pede ela
+   com todas as letras. Ver a história 07 — e a boa notícia é que o seu agente de
+   detecção de anomalias quase certamente já te deu essa história.</li>
+</ol>
+<hr />
+<h2 id="star-as-8-hist-rias">As 8 histórias</h2>
+<h3>01 · Impacto ponta a ponta → <strong>Teste de incrementalidade em CTV</strong></h3>
+<p><em>Serve para: Execution (impacto e ownership) · Analysis (design de experimento) · Ideation (como você prova uma ideia)</em></p>
+<ul>
+<li><strong>S</strong> — A SelectBlinds avaliava canais emergentes por ROAS de plataforma, o que
+  não distingue venda incremental de venda que aconteceria de qualquer jeito. CTV
+  era um canal que ⟨confirmar: alguém queria testar / você propôs / o orçamento
+  estava sob questionamento⟩.</li>
+<li><strong>T</strong> — Eu precisava responder se CTV gerava demanda nova, e fazer isso de um
+  jeito que a Finance aceitasse como prova.</li>
+<li><strong>A</strong></li>
+<li>Desenhei um teste geográfico com seis DMAs, pareando mercados por ⟨confirmar:
+    receita histórica? demografia? sazonalidade?⟩ para ter grupos comparáveis.</li>
+<li>Escolhi geo-holdout em vez de A/B por usuário porque CTV não permite
+    randomização individual — o sinal derrama dentro da casa.</li>
+<li>Rodei com a StackAdapt por ⟨confirmar: quantas semanas⟩ e defini antes o que
+    contaria como sucesso.</li>
+<li>Levei o resultado para Marketing e Finance e propus que incrementalidade
+    virasse o critério padrão de canal novo, não uma exceção desse teste.</li>
+<li><strong>R</strong> — +28 pontos percentuais de lift versus controle, e <strong>o método virou o
+  padrão de avaliação de canais emergentes na empresa</strong>. ⟨confirmar: houve
+  decisão de orçamento em cima disso? quanto foi realocado?⟩</li>
+</ul>
+<blockquote>
+<p><strong>Por que essa história é forte:</strong> ela tem as quatro coisas que a Meta procura
+numa história só — você achou a pergunta certa, escolheu o desenho certo pela
+razão certa, teve um número, e mudou como a organização decide. Se você só
+tiver tempo de polir uma, é essa.</p>
+</blockquote>
+<hr />
+<h3>02 · Influenciar sem autoridade → <strong>De ROAS agregado para margem por SKU</strong></h3>
+<p><em>Serve para: Execution (drive &amp; collaboration) · Analysis (quebrar métrica)</em></p>
+<ul>
+<li><strong>S</strong> — A mídia era otimizada por ROAS agregado. Isso premia SKU de alto preço
+  e baixa margem e esconde produto que dá lucro de verdade.</li>
+<li><strong>T</strong> — Mudar o critério de otimização exigia Finance abrir dado de margem e
+  Merchandising concordar com as implicações — nenhum dos dois se reportava a mim.</li>
+<li><strong>A</strong></li>
+<li>Quantifiquei o problema antes de pedir qualquer coisa: mostrei o gap de
+    <strong>$1,63M de margem bruta</strong> entre regimes promocionais.</li>
+<li>Traduzi para a linguagem de cada mesa — para Finance, contribuição; para
+    Merchandising, mix de produto; para Marketing, lance e oferta.</li>
+<li>Construí o framework com números que qualquer um pode auditar: ROAS alvo de
+    299%, breakeven de 123%, AOV de $458, LTV:CAC de 5,6x.</li>
+<li>⟨confirmar: como você venceu a resistência? teve alguém contra? o que virou a
+    chave — um piloto, um número, um aliado?⟩ <strong>Esta é a parte que o entrevistador
+    mais quer ouvir e é a que o currículo não conta.</strong></li>
+<li><strong>R</strong> — Otimização passou a rodar em lucratividade por SKU. ⟨confirmar: impacto
+  em margem depois da mudança⟩</li>
+</ul>
+<hr />
+<h3>03 · Discordância → ⟨escolher⟩</h3>
+<p><em>Serve para: Execution (drive &amp; collaboration, resilience)</em></p>
+<p>Três candidatas no seu material. Escolha a que teve <strong>conflito real</strong>, não a mais
+bonita:</p>
+<ul>
+<li>A investigação de <strong>cookie-stuffing e pixel double-fire</strong> em afiliados. Você
+  provou que comissão estava sendo mal atribuída — ou seja, você disse a um
+  parceiro que ele estava cobrando o que não era dele. Isso é conflito de verdade,
+  com dinheiro no meio, e mostra rigor analítico que a Meta valoriza. <strong>Minha
+  aposta é essa.</strong></li>
+<li>A mudança de ROAS para margem, se alguém defendeu o modelo antigo.</li>
+<li>Algo do Santander ou Itaú com a agência de mídia.</li>
+</ul>
+<p>Estrutura, seja qual for: qual era a posição do outro lado <strong>dito de forma justa</strong>
+(se você caricaturar o oponente, perde pontos), o que você trouxe de dado, e como
+terminou. Se você mudou de opinião em algum ponto, <strong>diga</strong> — vale mais que ganhar.</p>
+<hr />
+<h3>04 · Resultado misto ou fracasso → <strong>A migração ATG → Shopify</strong></h3>
+<p><em>Serve para: Execution (resilience &amp; adaptability)</em></p>
+<p>Esta é a única do currículo que já vem com dificuldade embutida, e ela é honesta:
+<strong>~25% do sinal de Google Ads foi perdido no replatform e você recuperou.</strong>
+Perder um quarto do sinal de conversão de um negócio de $140M é uma crise de
+verdade.</p>
+<ul>
+<li><strong>S</strong> — Migração de ATG para Shopify, com paid search, afiliados, lifecycle,
+  GA4 e BigQuery dependendo de rastreamento que ia quebrar no cutover.</li>
+<li><strong>T</strong> — Manter a medição de pé durante a troca, e ⟨confirmar: você previu a
+  perda ou ela te pegou de surpresa? A resposta honesta é mais forte que a
+  conveniente⟩.</li>
+<li><strong>A</strong> — ⟨confirmar a sequência: como você detectou? em quanto tempo? o que
+  priorizou primeiro? o que você deixou quebrado de propósito para consertar o
+  que importava?⟩</li>
+<li><strong>R</strong> — ~25% do sinal perdido recuperado, continuidade mantida nos canais.</li>
+<li><strong>O aprendizado</strong> — é aqui que a história ganha ou perde. Algo como: <em>"o que eu
+  faria diferente é ter tratado a medição como dependência de lançamento desde o
+  início, não como algo a validar depois do cutover."</em></li>
+</ul>
+<blockquote>
+<p>Se essa história for confortável demais (você resolveu tudo, herói no fim),
+<strong>procure outra</strong>. Um fracasso que termina bem demais soa ensaiado. Pense em
+uma campanha que não performou, um teste que deu nulo, uma contratação de
+fornecedor que deu errado. O guia pede resiliência, não invencibilidade.</p>
+</blockquote>
+<hr />
+<h3>05 · Ambiguidade → <strong>Simplex, clientes enterprise</strong></h3>
+<p><em>Serve para: Execution (resilience) · Ideation (estruturar do zero)</em></p>
+<p>Vivo, Carrefour, JBS, Bunge, Banco BV, Renner — multi-produto, multi-mercado.
+Escolha <strong>um</strong> cliente que chegou com um objetivo sem caminho definido, e conte
+como você estruturou. ⟨confirmar qual e o que aconteceu⟩</p>
+<p>Alternativa mais forte, se tiver material: o próprio <strong>framework de agentes com
+Claude Enterprise</strong>. Ninguém te pediu 13 agentes; você definiu o problema, o
+escopo e o critério de sucesso sozinho. Isso é ambiguidade <strong>e</strong> é AI-native.</p>
+<hr />
+<h3>06 · IA acelerando o trabalho → <strong>O framework de 13 agentes</strong></h3>
+<p><em>Serve para: Execution (AI-driven impact) · Ideation (IA em escala) · SQL (postura)</em></p>
+<ul>
+<li><strong>S</strong> — ⟨confirmar: o que existia antes? Alguém montava o brief executivo à mão?
+  Quanto tempo levava?⟩ <strong>Sem o "antes", o número não tem régua.</strong></li>
+<li><strong>T</strong> — Dar ao CMO e à liderança visibilidade diária sem consumir um analista.</li>
+<li><strong>A</strong> — Framework multi-agente no Claude Enterprise, 13 agentes especializados,
+  automações em n8n, entregando brief executivo matinal, relatório de fechamento
+  do dia e monitoramento de performance. Em paralelo, o agente de detecção de
+  anomalias em Google Ads com Claude Code e BigQuery, e o design document da API
+  do Google Ads para aprovação do developer token.</li>
+<li><strong>R</strong> — ⟨confirmar: horas economizadas por semana? decisões que passaram a
+  acontecer no mesmo dia em vez de na semana seguinte? alguma anomalia pega pelo
+  agente que teria custado dinheiro?⟩</li>
+</ul>
+<blockquote>
+<p><strong>O detalhe que vale ouro:</strong> se o agente de anomalia já pegou um problema real
+antes de um humano perceber, esse é o número da história. "O agente detectou X
+numa terça de manhã; sem ele a gente teria visto no relatório de sexta" é
+concreto de um jeito que "aumentou a produtividade" nunca é.</p>
+</blockquote>
+<hr />
+<h3>07 · IA que você <strong>não</strong> confiou → <strong>a história que você precisa construir</strong></h3>
+<p><em>Serve para: Execution (é critério avaliado e citado literalmente no guia)</em></p>
+<p>O guia diz: <em>"Evaluating when to trust AI output versus when your own judgment
+needs to lead."</em> Quase nenhum candidato prepara isso.</p>
+<p>Você quase certamente já tem essa história e não a reconheceu como história. Três
+lugares para procurar, em ordem de probabilidade:</p>
+<ol>
+<li><strong>Falso positivo do agente de anomalia.</strong> Todo detector de anomalia gera
+   alarme falso — sazonalidade, feriado, mudança de tracking, atualização de feed.
+   A primeira vez que ele apontou uma "queda" que era artefato e você não puxou o
+   freio de mão: essa é a história. Ela é ainda melhor porque é <strong>exatamente</strong> o
+   que a entrevista de SQL vai testar (partição vazia parece uma queda).</li>
+<li><strong>Conteúdo ou segmentação gerada por IA</strong> que você vetou antes de publicar —
+   tom errado, oferta errada, público errado.</li>
+<li><strong>Uma análise que a IA produziu com aparência boa e lógica errada</strong> — um join
+   que inflou número, uma correlação que virou causalidade.</li>
+</ol>
+<p>Estrutura da resposta:</p>
+<blockquote>
+<p>"O agente sinalizou X. A recomendação implícita era Y. Eu não segui, porque
+⟨o que você viu que ele não via — contexto de negócio, calendário, uma mudança
+de tracking⟩. Verifiquei ⟨como⟩ e confirmei que era artefato. O que eu mudei
+depois foi ⟨a regra, o guardrail, o processo de revisão⟩ — porque em escala o
+problema não é o agente errar uma vez, é ninguém estar checando."</p>
+</blockquote>
+<p>Esse fechamento — <em>o que eu mudei no processo</em> — é o que separa "eu sou
+cuidadoso" de "eu penso em sistemas". Vale a entrevista inteira.</p>
+<hr />
+<h3>08 · Comunicar para públicos diferentes → <strong>Professor visitante + o brief do CMO</strong></h3>
+<p><em>Serve para: Execution (communication) · todas as outras, indiretamente</em></p>
+<p>Você tem uma combinação incomum: foi <strong>professor visitante de web analytics para
+executivos</strong> e hoje entrega brief diário para o CMO. São os dois extremos do
+mesmo músculo — traduzir complexidade técnica para quem decide.</p>
+<p>Conte uma situação específica: a mesma análise indo para engenharia e para
+liderança. ⟨confirmar qual⟩ O ponto da história não é "eu simplifico", é <strong>o que
+você corta e o que você se recusa a cortar</strong>. Liderança recebe a decisão e a
+ressalva; engenharia recebe o método. A verdade não muda; a superfície muda.</p>
+<hr />
+<h2 id="star-onde-cada-hist-ria-entra">Onde cada história entra</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>História</th>
+<th style="text-align: center;">Execution</th>
+<th style="text-align: center;">Analysis</th>
+<th style="text-align: center;">SQL</th>
+<th style="text-align: center;">Ideation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 CTV incrementalidade</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●●</td>
+</tr>
+<tr>
+<td>02 Margem por SKU</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●</td>
+</tr>
+<tr>
+<td>03 Fraude em afiliados</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>04 Replatform Shopify</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td>05 Ambiguidade</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">●●</td>
+</tr>
+<tr>
+<td>06 13 agentes</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">—</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●●●</td>
+</tr>
+<tr>
+<td>07 IA que errou</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●●●</td>
+<td style="text-align: center;">●●</td>
+</tr>
+<tr>
+<td>08 Públicos diferentes</td>
+<td style="text-align: center;">●●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">●</td>
+<td style="text-align: center;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Repare que <strong>01, 02 e 07 aparecem em três das quatro colunas</strong>. São as três para
+ensaiar até sair sem esforço.</p>
+<hr />
+<h2 id="star-por-que-essa-vaga-montada-com-o-seu-mate">"Por que essa vaga?" — montada com o seu material</h2>
+<p>Sessenta segundos, encaixando nos quatro movimentos que o próprio time descreve:</p>
+<blockquote>
+<p>"Three things pulled me here. First, this is the work I already do, one level
+up in scale: at SelectBlinds I own growth for a $140M DTC business, and the
+part I like most isn't running campaigns — it's building the framework that
+decides where the money goes. Moving optimization from blended ROAS to
+SKU-level margin, or making geo-incrementality the standard for evaluating new
+channels, those changed how the company decides, not just what it spends. That
+operationalizing step is literally in this team's description.</p>
+<p>Second, I've worked the small-business side of this before. At Santander I ran
+acquisition for POS machines and designed the incentive program for retail
+owners — that's marketing to small business owners at volume, no human touch,
+and it's the same problem Meta has, just at a different order of magnitude.</p>
+<p>Third — and I'll be direct — I'm on the other side of this product today. I
+spend against Meta for a mid-market advertiser, so I know where the journey
+works and where it doesn't. ⟨sua observação concreta e construtiva aqui⟩</p>
+<p>And the AI-native part isn't new to me — I've built agent workflows that
+deliver executive reporting and anomaly detection in production. I've also
+learned where not to trust them, which I think matters more at your scale
+than at mine."</p>
+</blockquote>
+<p>⟨Escreva a sua observação concreta sobre o produto. Ela deve ser específica e
+construtiva. É a frase que vai fazer você ser lembrado — e a única do parágrafo
+com risco de sair errado, então prepare-a por escrito.⟩</p>
+<hr />
+<h2 id="star-n-meros-para-ter-na-ponta-da-l-ngua">Números para ter na ponta da língua</h2>
+<p>Não recite todos. Tenha-os disponíveis para quando o entrevistador puxar detalhe.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Contexto</th>
+<th>Número</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SelectBlinds — negócio</td>
+<td>$140M+ DTC, orçamento de mídia de sete dígitos</td>
+</tr>
+<tr>
+<td>SelectBlinds — margem</td>
+<td>Gap de $1,63M entre regimes promocionais</td>
+</tr>
+<tr>
+<td>SelectBlinds — framework</td>
+<td>299% ROAS alvo · 123% breakeven · $458 AOV · 5,6x LTV:CAC</td>
+</tr>
+<tr>
+<td>SelectBlinds — CTV</td>
+<td>6 DMAs, <strong>+28pp de lift</strong></td>
+</tr>
+<tr>
+<td>SelectBlinds — replatform</td>
+<td>~25% do sinal de Google Ads recuperado</td>
+</tr>
+<tr>
+<td>SelectBlinds — email</td>
+<td>Stream de ~$8M/ano migrado para Klaviyo</td>
+</tr>
+<tr>
+<td>Santander</td>
+<td>Time de 6 + agência · R$10M+/ano · +25% aquisição · +58% usuários pagos · +200% receita de clientes-chave · +20% no funil de POS</td>
+</tr>
+<tr>
+<td>Itaú</td>
+<td>4x vendas de cartão em 6 meses · +73% signups via busca (YoY) · +47% em 3 meses · +37% conversão de abertura de conta · ~1M notificações personalizadas</td>
+</tr>
+<tr>
+<td>MUBB</td>
+<td>+240% de tráfego · 20+ iniciativas em um ano</td>
+</tr>
+<tr>
+<td>Marketdata</td>
+<td>Time de 6 treinado em SAS</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="star-checklist-at-sexta">Checklist até sexta</h2>
+<ul>
+<li>[ ] Preencher todos os <code>⟨confirmar⟩</code> das histórias 01, 02 e 06</li>
+<li>[ ] Escolher e escrever a história 03 (discordância)</li>
+<li>[ ] Decidir se a 04 é o replatform ou um fracasso mais desconfortável</li>
+<li>[ ] <strong>Construir a história 07</strong> — é a de maior retorno e a única que não existe ainda</li>
+<li>[ ] Escrever a observação concreta sobre o produto da Meta para o "por que essa vaga"</li>
+<li>[ ] Contar 01, 02, 04 e 07 em voz alta, cronometradas em <strong>90 segundos</strong></li>
+<li>[ ] Gravar a 01 e assistir. É a que você mais vai usar</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>Nota:</strong> este documento tem detalhes da sua carreira e uma leitura franca dos
+seus pontos fracos. Ele está num repositório do GitHub — se o repositório for
+público, considere movê-lo para um privado ou deixá-lo só local.</p>
+</blockquote>
 </section>
 <section id="p-exec" class="doc" role="tabpanel" aria-labelledby="c-exec" style="--hue: var(--s1)" hidden>
   <div class="slug">Seg 12:00 · Victoria B.</div>
@@ -1744,9 +2173,7 @@ a próxima não sabe de nada. Feche a aba mentalmente.</p>
 </ul>
 </section>
 
-<footer>
-  <p>Os cases trabalhados estão dobrados — tente resolver antes de abrir. O dataset executável do case de notificações está no repositório, em <code>docs/meta-sbg-interview-prep/practice/</code>.</p>
-</footer>
+<footer><p>Os cases trabalhados estão dobrados — tente resolver antes de abrir. O dataset executável do case de notificações está no repositório, em <code>docs/meta-sbg-interview-prep/practice/</code>.</p></footer>
 </div>
 
 <script>
