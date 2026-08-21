@@ -1,0 +1,637 @@
+<title>Protocolo do Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --paper:#EEF0F1; --surface:#FFFFFF; --surface-2:#F6F7F8;
+  --ink:#16191C; --ink-2:#4A5157; --ink-3:#747C83;
+  --rule:#D9DDE0; --rule-soft:#E7EAEC;
+  --s1:#A4432B; --s2:#17627B; --s3:#3E4E9E; --s4:#6E4B86; --warn:#8A5A00;
+  --shadow:0 1px 2px rgba(20,25,30,.06), 0 6px 20px -12px rgba(20,25,30,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#101315; --surface:#191D20; --surface-2:#21262A;
+    --ink:#E9ECEE; --ink-2:#B0B7BC; --ink-3:#858D93;
+    --rule:#2E353A; --rule-soft:#242A2E;
+    --s1:#E1795C; --s2:#5EAEC8; --s3:#8B9AE8; --s4:#B694CE; --warn:#D9A54A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#101315; --surface:#191D20; --surface-2:#21262A;
+  --ink:#E9ECEE; --ink-2:#B0B7BC; --ink-3:#858D93;
+  --rule:#2E353A; --rule-soft:#242A2E;
+  --s1:#E1795C; --s2:#5EAEC8; --s3:#8B9AE8; --s4:#B694CE; --warn:#D9A54A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size:17px; line-height:1.62; -webkit-text-size-adjust:100%;
+}
+.shell { max-width:76rem; margin:0 auto; padding:0 1.15rem 5rem; }
+
+/* cabeçalho */
+.masthead { padding:2.2rem 0 1.2rem; }
+.eyebrow {
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.72rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+}
+.masthead h1 {
+  font-family:Fraunces, Georgia, serif; font-optical-sizing:auto; font-weight:600;
+  font-size:clamp(1.9rem,6vw,2.7rem); line-height:1.05; letter-spacing:-.015em;
+  margin:.3rem 0 0; text-wrap:balance;
+}
+.masthead p { color:var(--ink-2); margin:.45rem 0 0; max-width:36rem; }
+.masthead a { color:var(--ink-2); }
+
+/* navegação entre documentos */
+nav.docs {
+  position:sticky; top:0; z-index:20; margin:0 -1.15rem 0; padding:.55rem 1.15rem;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule-soft);
+  overflow-x:auto; scrollbar-width:none;
+}
+nav.docs::-webkit-scrollbar { display:none; }
+.chips { display:flex; gap:.45rem; min-width:max-content; }
+.chip {
+  display:flex; flex-direction:column; gap:.02rem; text-align:left; cursor:pointer;
+  border:1px solid var(--rule); border-top:2px solid var(--hue); border-radius:3px;
+  background:var(--surface); color:var(--ink-2); padding:.42rem .7rem .46rem; font:inherit;
+  transition:background .12s ease, color .12s ease;
+}
+.chip .n { font-size:.86rem; font-weight:600; white-space:nowrap; color:var(--ink); }
+.chip .t {
+  font-family:"IBM Plex Mono", monospace; font-size:.68rem; color:var(--ink-3);
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.chip[aria-selected="true"] { background:var(--hue); border-color:var(--hue); }
+.chip[aria-selected="true"] .n { color:#fff; }
+.chip[aria-selected="true"] .t { color:rgba(255,255,255,.78); }
+.chip:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+/* documento */
+.doc { animation:rise .22s ease both; padding-top:1.8rem; max-width:44rem; }
+.doc[hidden] { display:none; }
+@keyframes rise { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){ .doc{animation:none} }
+
+.slug {
+  font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--hue); margin-bottom:.35rem;
+}
+.doc-title {
+  font-family:Fraunces, Georgia, serif; font-weight:600; font-size:clamp(1.7rem,5vw,2.2rem);
+  line-height:1.1; letter-spacing:-.015em; margin:0 0 1.1rem; text-wrap:balance;
+}
+
+/* sumário interno */
+.toc {
+  background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--hue);
+  border-radius:3px; padding:.85rem 1rem; margin:0 0 2rem;
+}
+.toc-lbl {
+  font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.toc ul { list-style:none; margin:.45rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.15rem .9rem; }
+.toc li { margin:0; }
+.toc a { color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); font-size:.92rem; }
+.toc a:hover { color:var(--hue); border-color:var(--hue); }
+
+/* tipografia do conteúdo */
+.doc h2 {
+  font-family:Fraunces, Georgia, serif; font-weight:600; font-size:1.5rem; line-height:1.15;
+  letter-spacing:-.01em; margin:2.6rem 0 .6rem; padding-top:1.2rem;
+  border-top:1px solid var(--rule); text-wrap:balance; scroll-margin-top:4.5rem;
+}
+.doc h3 {
+  font-size:.79rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); margin:1.9rem 0 .5rem;
+}
+.doc h4 { font-size:1rem; font-weight:600; margin:1.3rem 0 .3rem; }
+.doc p { margin:.7rem 0; }
+.doc ul, .doc ol { margin:.6rem 0; padding-left:1.2rem; }
+.doc li { margin:.35rem 0; }
+.doc li::marker { color:var(--ink-3); }
+.doc strong { font-weight:600; }
+.doc blockquote {
+  margin:1rem 0; padding:.15rem 0 .15rem .95rem; border-left:2px solid var(--hue);
+  color:var(--ink-2); font-family:Fraunces, Georgia, serif; font-size:1.04em;
+}
+.doc blockquote p { margin:.35rem 0; }
+.doc blockquote strong { font-family:"IBM Plex Sans", sans-serif; font-size:.94rem; }
+.doc a { color:var(--hue); text-underline-offset:2px; }
+.doc hr { border:0; border-top:1px solid var(--rule); margin:2.4rem 0; }
+.doc em { font-style:italic; color:var(--ink-2); }
+
+code {
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.86em;
+  background:var(--surface-2); border:1px solid var(--rule-soft);
+  border-radius:3px; padding:.08em .34em;
+}
+pre {
+  background:var(--surface); border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; box-shadow:var(--shadow); margin:1rem 0;
+}
+pre code { background:none; border:0; padding:0; font-size:.84rem; line-height:1.6; }
+
+/* tabelas */
+.doc table {
+  width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.94rem;
+  background:var(--surface); border:1px solid var(--rule); border-radius:4px;
+}
+.doc table th {
+  text-align:left; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; padding:.6rem .75rem;
+  border-bottom:1px solid var(--rule); background:var(--surface-2);
+}
+.doc table td { padding:.55rem .75rem; border-bottom:1px solid var(--rule-soft); vertical-align:top; }
+.doc table tr:last-child td { border-bottom:0; }
+.doc table code { font-size:.8em; }
+.tw { overflow-x:auto; margin:1.1rem 0; }
+.tw table { margin:0; min-width:32rem; }
+
+/* checkboxes de tarefa */
+.doc li input[type="checkbox"] { margin-right:.45rem; accent-color:var(--hue); width:1rem; height:1rem; }
+
+/* cases dobráveis */
+.doc details {
+  background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--hue);
+  border-radius:3px; padding:.35rem 1rem; margin:1.2rem 0; box-shadow:var(--shadow);
+}
+.doc details[open] { padding-bottom:.9rem; }
+.doc summary {
+  cursor:pointer; padding:.6rem 0; font-weight:600; font-size:.95rem; color:var(--hue);
+  list-style:none;
+}
+.doc summary::-webkit-details-marker { display:none; }
+.doc summary::before { content:"▸ "; font-size:.85em; }
+.doc details[open] summary::before { content:"▾ "; }
+.doc summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+footer {
+  margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--rule);
+  color:var(--ink-3); font-size:.85rem; max-width:44rem;
+}
+footer code { font-size:.82em; }
+
+@media (min-width:56rem) {
+  .doc { font-size:17px; }
+  .toc ul { gap:.2rem 1.2rem; }
+}
+</style>
+
+<div class="shell">
+<header class="masthead">
+  <div class="eyebrow">Chandler, AZ · 21 a 25 de agosto</div>
+  <h1>Protocolo de preparação física</h1>
+  <p>Alimentação, hidratação, sono e suplementação nos dias que antecedem as entrevistas e no dia delas. <strong>Não é orientação médica</strong> — leia a ressalva no topo.</p>
+</header>
+
+<nav class="docs" aria-label="Seções do guia" hidden>
+  <div class="chips" role="tablist">
+<button class="chip" role="tab" id="c-prot" aria-controls="p-prot" aria-selected="true" style="--hue: var(--s2)"><span class="n">Protocolo</span><span class="t">21 a 25 de agosto</span></button>
+</div>
+</nav>
+<section id="p-prot" class="doc" role="tabpanel" aria-labelledby="c-prot" style="--hue: var(--s2)">
+  <div class="slug">21 a 25 de agosto</div>
+  <h1 class="doc-title">loop Meta, 24 e 25 de agosto</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#prot-leia-isto-antes-de-qualquer-coisa">Leia isto antes de qualquer coisa</a></li><li><a href="#prot-a-leitura-honesta-o-que-realmente-import">A leitura honesta: o que realmente importa</a></li><li><a href="#prot-o-problema-log-stico-que-ningu-m-percebe">O problema logístico que ninguém percebe</a></li><li><a href="#prot-os-cinco-princ-pios">Os cinco princípios</a></li><li><a href="#prot-dia-a-dia">Dia a dia</a></li><li><a href="#prot-o-que-comer-op-es-concretas">O que comer — opções concretas</a></li><li><a href="#prot-hidrata-o-e-s-dio">Hidratação e sódio</a></li><li><a href="#prot-suplementa-o">Suplementação</a></li><li><a href="#prot-sono-o-que-fazer-na-pr-tica">Sono: o que fazer na prática</a></li><li><a href="#prot-se-bater-ansiedade-antes-de-entrar">Se bater ansiedade antes de entrar</a></li><li><a href="#prot-sinais-para-levar-a-s-rio">Sinais para levar a sério</a></li><li><a href="#prot-resumo-em-oito-linhas">Resumo em oito linhas</a></li></ul></nav>
+<p>Manual do que comer, beber e tomar nos dias que antecedem as entrevistas, e no
+dia delas. Montado para a sua situação específica: <strong>três entrevistas seguidas na
+segunda (12:00, 13:00 e 14:00), quinze minutos entre elas, em Chandler, Arizona,
+em agosto.</strong></p>
+<blockquote>
+<h2 id="prot-leia-isto-antes-de-qualquer-coisa">Leia isto antes de qualquer coisa</h2>
+<p><strong>Não sou médico nem nutricionista, e isto não é orientação clínica.</strong> É
+informação geral, do tipo que você encontraria numa boa revisão de literatura,
+organizada para o seu calendário. Nada aqui substitui um profissional.</p>
+<p><strong>Consulte um médico ou farmacêutico antes de começar qualquer suplemento</strong> —
+especialmente se você usa medicação contínua, tem pressão alta, arritmia,
+problema de tireoide, refluxo, diabetes ou qualquer condição de saúde. Vários
+suplementos comuns interagem com medicamentos.</p>
+<p><strong>A regra que vale mais que todas as outras deste documento:</strong> nada estreia no
+dia 24. Se você nunca tomou uma substância, a manhã de três entrevistas não é o
+momento de descobrir como seu corpo reage a ela.</p>
+</blockquote>
+<hr />
+<h2 id="prot-a-leitura-honesta-o-que-realmente-import">A leitura honesta: o que realmente importa</h2>
+<p>As alavancas, em ordem de impacto real sobre o seu desempenho na segunda:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Alavanca</th>
+<th>Impacto</th>
+<th>Esforço</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Sono</strong> nas noites de 22 e 23</td>
+<td>Alto</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Timing e tamanho das refeições</strong> no dia</td>
+<td>Alto</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Hidratação e sódio</strong></td>
+<td>Médio-alto</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Cafeína bem dosada e bem cronometrada</strong></td>
+<td>Médio</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Suplementos além disso</td>
+<td><strong>Baixo</strong></td>
+<td>Variável</td>
+</tr>
+</tbody>
+</table></div>
+<p>Isso está em ordem por um motivo. Uma noite ruim de sono derruba memória de
+trabalho e fluência verbal de um jeito que nenhuma cápsula compensa. Suplemento é
+a última casa decimal — e a maioria do que se vende como "nootrópico" não tem
+evidência que justifique estrear numa semana importante.</p>
+<p>Se você fizer só três coisas deste documento: <strong>durma, coma direito às 10h30 de
+segunda, e não erre a dose de café.</strong></p>
+<hr />
+<h2 id="prot-o-problema-log-stico-que-ningu-m-percebe">O problema logístico que ninguém percebe</h2>
+<p>Olhe a sua agenda de segunda:</p>
+<p><code>12:00 – 12:45   Execution Influence
+12:45 – 13:00   quinze minutos
+13:00 – 13:45   Analysis
+13:45 – 14:00   quinze minutos
+14:00 – 14:45   AI-Native SQL</code></p>
+<p><strong>Você não tem janela para almoçar.</strong> São quase três horas de exigência cognitiva
+alta atravessando exatamente o horário do almoço. Se você comer normalmente ao
+meio-dia, come depois. Se comer pesado às 11h, chega na segunda entrevista no
+fundo da queda pós-prandial — justamente na de Analysis, que é a mais pesada de
+raciocínio.</p>
+<p>A solução é uma refeição <strong>moderada, cedo e composta certo</strong>, por volta das
+<strong>10h15–10h30</strong>, mais mordidas pequenas nos intervalos. É a parte deste documento
+que mais muda o seu dia.</p>
+<hr />
+<h2 id="prot-os-cinco-princ-pios">Os cinco princípios</h2>
+<h3>1. Glicemia estável, não glicemia alta</h3>
+<p>A queda depois de uma refeição grande e rica em carboidrato rápido é o inimigo
+específico do seu dia. Toda refeição da segunda deve ter <strong>proteína + gordura +
+fibra</strong>, com carboidrato de digestão lenta e em porção modesta. Você quer sair da
+mesa satisfeito, não empanturrado — algo em torno de 70–75% do que você comeria
+num almoço normal.</p>
+<h3>2. Hidratação constante, não hidratação de última hora</h3>
+<p>Desidratação leve (1–2% do peso corporal) já mede pior em atenção e humor. Agosto
+no Arizona, ar-condicionado e ar seco puxam mais água do que se percebe, mesmo
+sem sair de casa. Mas <strong>não</strong> encha a cara d'água às 11h50 — beba constante desde
+que acordar e ajuste nos intervalos, que são exatamente o momento de ir ao
+banheiro.</p>
+<h3>3. Cafeína é ferramenta, e ferramenta tem dose</h3>
+<p>Cafeína funciona, e o efeito é confiável. Mas mais não é melhor: acima da sua dose
+habitual ela vira tremor, taquicardia e aquela fala acelerada que atrapalha
+justamente o critério "Communication". Meia-vida em torno de <strong>5 horas</strong>, então o
+que você toma às 13h ainda está pela metade às 18h.</p>
+<h3>4. Nada estreia no dia</h3>
+<p>Suplemento novo, comida nova, restaurante novo, jejum novo — nada. Se quiser
+testar algo deste documento, teste <strong>sexta ou sábado</strong>, num dia em que errar não
+custa nada.</p>
+<h3>5. Sono é a variável número um</h3>
+<p>Duas noites importam: <strong>sábado para domingo</strong> e, principalmente, <strong>domingo para
+segunda</strong>. E a noite de segunda também, porque você tem a Ideation na terça ao
+meio-dia.</p>
+<hr />
+<h2 id="prot-dia-a-dia">Dia a dia</h2>
+<h3>Sexta, 21/ago — dia de teste</h3>
+<p>Este é o dia de experimentar, não de acertar.</p>
+<ul>
+<li>Tome o café da manhã que você pretende tomar na segunda e veja como se sente
+  às 12h.</li>
+<li>Se pretende usar cafeína + L-teanina (ver tabela adiante), <strong>teste hoje</strong>.</li>
+<li>Comece a hidratação consciente: uma garrafa grande na mesa, reposta ao longo do
+  dia.</li>
+<li>Álcool: se for beber alguma coisa nesta semana, que seja hoje, e pouco. Álcool
+  destrói sono REM mesmo em dose pequena, e sono REM é onde a consolidação de
+  memória acontece.</li>
+</ul>
+<h3>Sábado, 22/ago — ajuste do relógio</h3>
+<ul>
+<li>Comece a <strong>antecipar o horário de dormir em 20–30 minutos</strong> por noite, para
+  chegar na segunda com o sono adiantado.</li>
+<li><strong>Luz do sol nos primeiros 30–60 minutos depois de acordar</strong>, mesmo que 10
+  minutos. É o sinalizador circadiano mais forte que existe e não custa nada. No
+  Arizona em agosto, faça isso cedo, antes do calor apertar.</li>
+<li>Corte cafeína a partir das <strong>14h</strong>.</li>
+<li>Exercício: sim, se você já treina. Moderado, não exaustivo, e não à noite.</li>
+</ul>
+<h3>Domingo, 23/ago — a noite que mais importa</h3>
+<ul>
+<li>Nada de comida nova, nada de restaurante desconhecido, nada de frutos do mar
+  duvidosos. Uma intoxicação alimentar leve na segunda de manhã acaba com o loop.</li>
+<li>Jantar <strong>leve e cedo</strong>, idealmente 3 horas antes de deitar.</li>
+<li>Sem álcool. Sem cafeína depois das 12h.</li>
+<li>Telas com brilho baixo depois das 21h; luz forte à noite atrasa o sono.</li>
+<li>Se a ansiedade não deixar dormir: <strong>não fique na cama tentando</strong>. Levante,
+  luz baixa, algo chato por 20 minutos, volte. E lembre que uma noite ruim isolada
+  atrapalha bem menos do que a ansiedade sobre a noite ruim faz você acreditar.</li>
+</ul>
+<h3>Segunda, 24/ago — o dia</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hora</th>
+<th>O quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>~6h30–7h</strong></td>
+<td>Acordar no horário de sempre. Não durma até tarde "para descansar" — isso desalinha o relógio</td>
+</tr>
+<tr>
+<td>Primeiros 30 min</td>
+<td><strong>Luz natural</strong> por 10 minutos. 300–500ml de água com uma pitada de sal</td>
+</tr>
+<tr>
+<td><strong>7h30</strong></td>
+<td>Café da manhã moderado: proteína + gordura + fruta. Ex.: ovos com abacate e uma fatia de pão integral; ou iogurte grego natural com nozes e frutas vermelhas</td>
+</tr>
+<tr>
+<td><strong>8h–10h</strong></td>
+<td>Água aos poucos. Revisão leve, nada novo. Uma caminhada curta ajuda mais que meia hora de estudo</td>
+</tr>
+<tr>
+<td><strong>10h15–10h30</strong></td>
+<td><strong>A refeição do dia.</strong> Moderada. Proteína (frango, peixe, ovos, tofu) + carboidrato de baixo índice glicêmico em porção pequena (arroz integral, batata-doce, quinoa) + vegetais + azeite. Sem fritura, sem molho pesado, sem prato duplo</td>
+</tr>
+<tr>
+<td><strong>11h00–11h15</strong></td>
+<td><strong>Cafeína</strong>, na sua dose habitual, não acima. Se você toma um café, tome um</td>
+</tr>
+<tr>
+<td>11h15–11h55</td>
+<td>Água em goles. Banheiro <strong>antes</strong> de sentar. Setup do Zoom, cheatsheet</td>
+</tr>
+<tr>
+<td><strong>12:00</strong></td>
+<td>Execution Influence</td>
+</tr>
+<tr>
+<td><strong>12:45</strong></td>
+<td>Levantar. Andar. 150–250ml de água. Se quiser, algo pequeno: um punhado de castanhas, meia banana, um quadrado de chocolate amargo. <strong>Não</strong> um lanche de verdade</td>
+</tr>
+<tr>
+<td><strong>13:00</strong></td>
+<td>Analysis</td>
+</tr>
+<tr>
+<td><strong>13:45</strong></td>
+<td>Mesma coisa. Se sentir a energia caindo, <strong>agora</strong> é a hora de uma segunda cafeína pequena — metade da dose da manhã, não mais</td>
+</tr>
+<tr>
+<td><strong>14:00</strong></td>
+<td>AI-Native SQL</td>
+</tr>
+<tr>
+<td><strong>14:45</strong></td>
+<td>Acabou. Coma de verdade agora, com calma</td>
+</tr>
+<tr>
+<td>resto do dia</td>
+<td>Nada de cafeína depois das 14h. Você tem a Ideation amanhã ao meio-dia</td>
+</tr>
+<tr>
+<td>noite</td>
+<td>Jantar leve e cedo, sem álcool, dormir no horário</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Terça, 25/ago — repeteco simplificado</h3>
+<p>Uma entrevista só, às 12h. Mesma estrutura, mais folgada: café da manhã às 7h30,
+refeição moderada às 10h30, cafeína às 11h. Depois das 12h45, você terminou.</p>
+<hr />
+<h2 id="prot-o-que-comer-op-es-concretas">O que comer — opções concretas</h2>
+<p>Escolha uma de cada linha e não pense mais no assunto.</p>
+<p><strong>Café da manhã (7h30)</strong>
+- Ovos mexidos com abacate + 1 fatia de pão integral
+- Iogurte grego natural + nozes + frutas vermelhas + 1 colher de aveia
+- Omelete com queijo e espinafre + 1 fruta</p>
+<p><strong>A refeição das 10h30</strong>
+- Frango grelhado + batata-doce (porção pequena) + salada com azeite
+- Salmão + quinoa + brócolis
+- Bowl de arroz integral (pouco) + feijão + ovo + abacate + folhas</p>
+<p><strong>Nos intervalos de 15 minutos</strong>
+- Punhado de amêndoas ou castanhas
+- Meia banana
+- Um quadrado de chocolate 70%+
+- Nada, se você não estiver com fome. Fome leve deixa mais alerta que estômago cheio</p>
+<p><strong>O que evitar na segunda</strong>
+- Refeição grande ou frita
+- Doce, refrigerante ou suco de fruta puro no meio da manhã — o pico e a queda
+  caem exatamente no seu horário
+- Energético (dose de cafeína imprevisível + açúcar)
+- Álcool na véspera
+- Jejum longo achando que "ficaria mais afiado" — pode funcionar para quem já
+  vive em jejum intermitente e é péssima ideia para quem não vive
+- Comida nova, restaurante novo, delivery de lugar desconhecido</p>
+<hr />
+<h2 id="prot-hidrata-o-e-s-dio">Hidratação e sódio</h2>
+<p>Agosto no Arizona, mesmo dentro de casa: o ar seco e o ar-condicionado desidratam
+mais do que parece.</p>
+<ul>
+<li><strong>Meta aproximada:</strong> 2,5 a 3,5 litros ao longo da segunda, distribuídos. Ajuste
+  para o seu tamanho, o quanto você sua e o que você já bebe normalmente.</li>
+<li><strong>Sódio importa junto com a água.</strong> Só água em volume alto sem eletrólito pode
+  te deixar pior, não melhor. Uma pitada de sal na primeira água do dia, ou uma
+  bebida com eletrólitos sem açúcar, resolve.</li>
+<li><strong>Referência simples:</strong> urina cor de palha clara. Transparente demais é excesso;
+  amarelo escuro é sinal para beber mais.</li>
+<li><strong>Corte o volume grande a partir das 11h30</strong> e vá a goles. Você tem banheiro nos
+  intervalos, mas não quer estar contando os minutos no meio de um case.</li>
+</ul>
+<hr />
+<h2 id="prot-suplementa-o">Suplementação</h2>
+<p>Leia a coluna de ressalvas com a mesma atenção que a de dose. Doses são faixas
+gerais de uso comum, <strong>não uma prescrição</strong>.</p>
+<h3>Faz sentido considerar nesta semana</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Suplemento</th>
+<th>Para quê</th>
+<th>Dose típica</th>
+<th>Quando</th>
+<th>Ressalvas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cafeína</strong></td>
+<td>Alerta, atenção sustentada, humor</td>
+<td>Sua dose habitual. Para quem consome pouco, 80–150mg costuma bastar</td>
+<td>30–45 min antes</td>
+<td>Meia-vida ~5h. Acima da sua tolerância vira ansiedade e fala acelerada — o oposto do que a entrevista avalia. Não misture com energético</td>
+</tr>
+<tr>
+<td><strong>L-teanina</strong></td>
+<td>Suaviza o "nervosismo" da cafeína sem tirar o alerta</td>
+<td>Costuma-se usar 1:1 ou 2:1 com a cafeína (ex.: 100–200mg)</td>
+<td>Junto com o café</td>
+<td>Evidência razoável para a combinação. <strong>Teste na sexta</strong>, não na segunda</td>
+</tr>
+<tr>
+<td><strong>Eletrólitos</strong></td>
+<td>Hidratação efetiva no calor e no ar seco</td>
+<td>Um sachê sem açúcar, ou uma pitada de sal na água</td>
+<td>Manhã</td>
+<td>Cuidado se você tem restrição de sódio ou pressão alta</td>
+</tr>
+<tr>
+<td><strong>Magnésio glicinato</strong></td>
+<td>Ajuda no relaxamento e no sono para algumas pessoas</td>
+<td>200–400mg de magnésio elementar</td>
+<td>1–2h antes de dormir</td>
+<td>Evidência modesta, risco baixo. Glicinato incomoda menos o intestino que óxido ou citrato. Se for testar, <strong>comece hoje</strong>, não no domingo</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Não vale começar agora</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Suplemento</th>
+<th>Por quê não</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Creatina</strong></td>
+<td>A evidência cognitiva é modesta e concentrada em situações de privação de sono, e o efeito depende de saturar o músculo — semanas na dose padrão, ou uma fase de carga que costuma vir com desconforto intestinal e retenção de água. Começar na quinta não te dá benefício até segunda e pode te dar um incômodo novo. Ótimo suplemento; péssimo timing</td>
+</tr>
+<tr>
+<td><strong>Ômega-3, vitamina D</strong></td>
+<td>Horizonte de meses. Não fazem diferença em quatro dias. Se você já toma, continue</td>
+</tr>
+<tr>
+<td><strong>"Nootrópicos", pré-treino, blends de foco</strong></td>
+<td>Dose imprevisível, muitos ingredientes ao mesmo tempo, e às vezes estimulantes não declarados. Exatamente o que você não quer descobrir às 12h de segunda</td>
+</tr>
+<tr>
+<td><strong>Melatonina, se você nunca usou</strong></td>
+<td>Pode ajudar sono, mas a dose usual vendida é muito acima da fisiológica e pode dar sonolência residual pela manhã. Estrear no domingo à noite é risco desnecessário</td>
+</tr>
+<tr>
+<td><strong>Qualquer coisa que você nunca tomou</strong></td>
+<td>Ver princípio 4</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Se você já toma alguma coisa</h3>
+<p><strong>Continue tomando, no mesmo horário.</strong> Interromper a rotina nesta semana é uma
+mudança tão arriscada quanto começar algo novo.</p>
+<hr />
+<h2 id="prot-sono-o-que-fazer-na-pr-tica">Sono: o que fazer na prática</h2>
+<ul>
+<li><strong>Regularidade vence duração.</strong> Deitar e acordar no mesmo horário nos três dias
+  vale mais do que uma noite longa isolada.</li>
+<li><strong>Luz de manhã, escuro à noite.</strong> 10 minutos de sol logo ao acordar; luz baixa
+  depois das 21h.</li>
+<li><strong>Quarto frio.</strong> Temperatura mais baixa facilita adormecer.</li>
+<li><strong>Sem cafeína depois das 12h</strong> no domingo, e depois das 14h na segunda.</li>
+<li><strong>Sem álcool</strong> sábado e domingo.</li>
+<li><strong>Se acordar de madrugada pensando na entrevista:</strong> anote o pensamento num
+  papel ao lado da cama e volte a deitar. Serve para tirar da cabeça o "não posso
+  esquecer disso".</li>
+<li><strong>Se dormir mal no domingo:</strong> não entre em pânico e <strong>não compense com café
+  extra</strong>. Mantenha a dose planejada, hidrate bem, e coma no horário. Uma noite
+  ruim custa bem menos do que uma manhã de taquicardia.</li>
+</ul>
+<hr />
+<h2 id="prot-se-bater-ansiedade-antes-de-entrar">Se bater ansiedade antes de entrar</h2>
+<ul>
+<li><strong>Respiração 4–6:</strong> inspire 4 segundos, expire 6. Dois minutos. A expiração
+  mais longa que a inspiração é o que puxa o sistema parassimpático.</li>
+<li><strong>Ative o corpo:</strong> 20 agachamentos ou 30 segundos andando rápido. Descarrega
+  adrenalina melhor do que ficar parado tentando relaxar.</li>
+<li><strong>Não faça:</strong> mais café, rolar o feed, reler tudo de novo, ligar para alguém
+  para "conversar sobre a entrevista".</li>
+<li>Lembre que nervosismo e entusiasmo são a mesma ativação fisiológica lida de
+  dois jeitos. Você não precisa ficar calmo, precisa ficar ativado e focado.</li>
+</ul>
+<hr />
+<h2 id="prot-sinais-para-levar-a-s-rio">Sinais para levar a sério</h2>
+<p>Pare e procure orientação médica se aparecer palpitação persistente, dor no
+peito, tontura, falta de ar, tremor que não passa, ou qualquer reação nova
+depois de um suplemento. Nenhuma entrevista justifica ignorar isso — e se
+acontecer no dia, remarcar é uma opção real: o processo da Meta tem
+<code>Reschedule interview</code> na própria página do agendamento.</p>
+<hr />
+<h2 id="prot-resumo-em-oito-linhas">Resumo em oito linhas</h2>
+<ol>
+<li>Sono regular sábado, domingo e segunda. É a alavanca número um.</li>
+<li>Luz do sol nos primeiros 30 minutos de cada manhã.</li>
+<li>Sem álcool a partir de sábado.</li>
+<li>Segunda: café da manhã às 7h30, <strong>refeição moderada às 10h30</strong>.</li>
+<li>Cafeína às 11h, na sua dose habitual. Meia dose às 13h45 se precisar. Nada depois das 14h.</li>
+<li>Água constante com um pouco de sal. Reduza o volume a partir das 11h30.</li>
+<li>Nos intervalos: levantar, andar, castanhas ou nada.</li>
+<li><strong>Nada estreia no dia 24.</strong></li>
+</ol>
+</section>
+
+<footer><p>Fonte em <code>docs/protocolo-preparacao/</code>, na branch <code>claude/protocolo-preparacao-loop-lh9nb7</code>.</p></footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  function show(tab, rolar) {
+    tabs.forEach(function (t) {
+      var doc = document.getElementById(t.getAttribute('aria-controls'));
+      var ativo = t === tab;
+      t.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      doc.hidden = !ativo;
+      if (ativo) { doc.classList.remove('doc'); void doc.offsetWidth; doc.classList.add('doc'); }
+    });
+    if (rolar !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { localStorage.setItem('sbg-doc', tab.id); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var prox = tabs[(i + d + tabs.length) % tabs.length];
+      prox.focus(); show(prox);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var alvo = document.getElementById(a.getAttribute('data-goto'));
+    if (alvo) show(alvo);
+  });
+  try {
+    var salvo = localStorage.getItem('sbg-doc');
+    if (salvo) {
+      var t = document.getElementById(salvo);
+      if (t) show(t, false);
+    }
+  } catch (e) {}
+})();
+</script>
