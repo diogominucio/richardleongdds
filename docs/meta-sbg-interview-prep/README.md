@@ -33,7 +33,8 @@ do plano (ver [`06-cheatsheet-dia-da-entrevista.md`](06-cheatsheet-dia-da-entrev
 | [`05-meta-b2b-contexto.md`](05-meta-b2b-contexto.md) | Produtos, métricas e vocabulário do mundo B2B da Meta |
 | [`06-cheatsheet-dia-da-entrevista.md`](06-cheatsheet-dia-da-entrevista.md) | Uma página para olhar 5 minutos antes de cada call |
 | [`practice/`](practice/) | Dataset DuckDB executável do case de notificações + exercícios |
-| [`cola-loop-sbg.html`](cola-loop-sbg.html) | Fonte da versão de bolso publicada como Artifact (uma aba por sessão) |
+| [`cola-loop-sbg.html`](cola-loop-sbg.html) | Fonte da cola de bolso publicada como Artifact (uma aba por sessão) |
+| [`guia-sbg.html`](guia-sbg.html) | Fonte do guia completo publicado como Artifact (gerado a partir dos `.md` acima) |
 
 ## A tese central deste guia
 

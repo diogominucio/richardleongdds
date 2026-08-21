@@ -1,0 +1,1791 @@
+<title>Preparação SBG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+:root {
+  --paper:#EEF0F1; --surface:#FFFFFF; --surface-2:#F6F7F8;
+  --ink:#16191C; --ink-2:#4A5157; --ink-3:#747C83;
+  --rule:#D9DDE0; --rule-soft:#E7EAEC;
+  --s1:#A4432B; --s2:#17627B; --s3:#3E4E9E; --s4:#6E4B86; --warn:#8A5A00;
+  --shadow:0 1px 2px rgba(20,25,30,.06), 0 6px 20px -12px rgba(20,25,30,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#101315; --surface:#191D20; --surface-2:#21262A;
+    --ink:#E9ECEE; --ink-2:#B0B7BC; --ink-3:#858D93;
+    --rule:#2E353A; --rule-soft:#242A2E;
+    --s1:#E1795C; --s2:#5EAEC8; --s3:#8B9AE8; --s4:#B694CE; --warn:#D9A54A;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#101315; --surface:#191D20; --surface-2:#21262A;
+  --ink:#E9ECEE; --ink-2:#B0B7BC; --ink-3:#858D93;
+  --rule:#2E353A; --rule-soft:#242A2E;
+  --s1:#E1795C; --s2:#5EAEC8; --s3:#8B9AE8; --s4:#B694CE; --warn:#D9A54A;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -14px rgba(0,0,0,.7);
+}
+* { box-sizing: border-box; }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size:17px; line-height:1.62; -webkit-text-size-adjust:100%;
+}
+.shell { max-width:76rem; margin:0 auto; padding:0 1.15rem 5rem; }
+
+/* cabeçalho */
+.masthead { padding:2.2rem 0 1.2rem; }
+.eyebrow {
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.72rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+}
+.masthead h1 {
+  font-family:Fraunces, Georgia, serif; font-optical-sizing:auto; font-weight:600;
+  font-size:clamp(1.9rem,6vw,2.7rem); line-height:1.05; letter-spacing:-.015em;
+  margin:.3rem 0 0; text-wrap:balance;
+}
+.masthead p { color:var(--ink-2); margin:.45rem 0 0; max-width:36rem; }
+.masthead a { color:var(--ink-2); }
+
+/* navegação entre documentos */
+nav.docs {
+  position:sticky; top:0; z-index:20; margin:0 -1.15rem 0; padding:.55rem 1.15rem;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--rule-soft);
+  overflow-x:auto; scrollbar-width:none;
+}
+nav.docs::-webkit-scrollbar { display:none; }
+.chips { display:flex; gap:.45rem; min-width:max-content; }
+.chip {
+  display:flex; flex-direction:column; gap:.02rem; text-align:left; cursor:pointer;
+  border:1px solid var(--rule); border-top:2px solid var(--hue); border-radius:3px;
+  background:var(--surface); color:var(--ink-2); padding:.42rem .7rem .46rem; font:inherit;
+  transition:background .12s ease, color .12s ease;
+}
+.chip .n { font-size:.86rem; font-weight:600; white-space:nowrap; color:var(--ink); }
+.chip .t {
+  font-family:"IBM Plex Mono", monospace; font-size:.68rem; color:var(--ink-3);
+  white-space:nowrap; font-variant-numeric:tabular-nums;
+}
+.chip[aria-selected="true"] { background:var(--hue); border-color:var(--hue); }
+.chip[aria-selected="true"] .n { color:#fff; }
+.chip[aria-selected="true"] .t { color:rgba(255,255,255,.78); }
+.chip:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+/* documento */
+.doc { animation:rise .22s ease both; padding-top:1.8rem; max-width:44rem; }
+.doc[hidden] { display:none; }
+@keyframes rise { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+@media (prefers-reduced-motion:reduce){ .doc{animation:none} }
+
+.slug {
+  font-family:"IBM Plex Mono", monospace; font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--hue); margin-bottom:.35rem;
+}
+.doc-title {
+  font-family:Fraunces, Georgia, serif; font-weight:600; font-size:clamp(1.7rem,5vw,2.2rem);
+  line-height:1.1; letter-spacing:-.015em; margin:0 0 1.1rem; text-wrap:balance;
+}
+
+/* sumário interno */
+.toc {
+  background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--hue);
+  border-radius:3px; padding:.85rem 1rem; margin:0 0 2rem;
+}
+.toc-lbl {
+  font-family:"IBM Plex Mono", monospace; font-size:.68rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.toc ul { list-style:none; margin:.45rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.15rem .9rem; }
+.toc li { margin:0; }
+.toc a { color:var(--ink-2); text-decoration:none; border-bottom:1px solid var(--rule); font-size:.92rem; }
+.toc a:hover { color:var(--hue); border-color:var(--hue); }
+
+/* tipografia do conteúdo */
+.doc h2 {
+  font-family:Fraunces, Georgia, serif; font-weight:600; font-size:1.5rem; line-height:1.15;
+  letter-spacing:-.01em; margin:2.6rem 0 .6rem; padding-top:1.2rem;
+  border-top:1px solid var(--rule); text-wrap:balance; scroll-margin-top:4.5rem;
+}
+.doc h3 {
+  font-size:.79rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-3); margin:1.9rem 0 .5rem;
+}
+.doc h4 { font-size:1rem; font-weight:600; margin:1.3rem 0 .3rem; }
+.doc p { margin:.7rem 0; }
+.doc ul, .doc ol { margin:.6rem 0; padding-left:1.2rem; }
+.doc li { margin:.35rem 0; }
+.doc li::marker { color:var(--ink-3); }
+.doc strong { font-weight:600; }
+.doc blockquote {
+  margin:1rem 0; padding:.15rem 0 .15rem .95rem; border-left:2px solid var(--hue);
+  color:var(--ink-2); font-family:Fraunces, Georgia, serif; font-size:1.04em;
+}
+.doc blockquote p { margin:.35rem 0; }
+.doc blockquote strong { font-family:"IBM Plex Sans", sans-serif; font-size:.94rem; }
+.doc a { color:var(--hue); text-underline-offset:2px; }
+.doc hr { border:0; border-top:1px solid var(--rule); margin:2.4rem 0; }
+.doc em { font-style:italic; color:var(--ink-2); }
+
+code {
+  font-family:"IBM Plex Mono", ui-monospace, monospace; font-size:.86em;
+  background:var(--surface-2); border:1px solid var(--rule-soft);
+  border-radius:3px; padding:.08em .34em;
+}
+pre {
+  background:var(--surface); border:1px solid var(--rule); border-radius:4px;
+  padding:.9rem 1rem; overflow-x:auto; box-shadow:var(--shadow); margin:1rem 0;
+}
+pre code { background:none; border:0; padding:0; font-size:.84rem; line-height:1.6; }
+
+/* tabelas */
+.doc table {
+  width:100%; border-collapse:collapse; margin:1.1rem 0; font-size:.94rem;
+  background:var(--surface); border:1px solid var(--rule); border-radius:4px;
+}
+.doc table th {
+  text-align:left; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; padding:.6rem .75rem;
+  border-bottom:1px solid var(--rule); background:var(--surface-2);
+}
+.doc table td { padding:.55rem .75rem; border-bottom:1px solid var(--rule-soft); vertical-align:top; }
+.doc table tr:last-child td { border-bottom:0; }
+.doc table code { font-size:.8em; }
+.tw { overflow-x:auto; margin:1.1rem 0; }
+.tw table { margin:0; min-width:32rem; }
+
+/* checkboxes de tarefa */
+.doc li input[type="checkbox"] { margin-right:.45rem; accent-color:var(--hue); width:1rem; height:1rem; }
+
+/* cases dobráveis */
+.doc details {
+  background:var(--surface); border:1px solid var(--rule); border-left:2px solid var(--hue);
+  border-radius:3px; padding:.35rem 1rem; margin:1.2rem 0; box-shadow:var(--shadow);
+}
+.doc details[open] { padding-bottom:.9rem; }
+.doc summary {
+  cursor:pointer; padding:.6rem 0; font-weight:600; font-size:.95rem; color:var(--hue);
+  list-style:none;
+}
+.doc summary::-webkit-details-marker { display:none; }
+.doc summary::before { content:"▸ "; font-size:.85em; }
+.doc details[open] summary::before { content:"▾ "; }
+.doc summary:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+
+footer {
+  margin-top:3.5rem; padding-top:1.2rem; border-top:1px solid var(--rule);
+  color:var(--ink-3); font-size:.85rem; max-width:44rem;
+}
+footer code { font-size:.82em; }
+
+@media (min-width:56rem) {
+  .doc { font-size:17px; }
+  .toc ul { gap:.2rem 1.2rem; }
+}
+</style>
+
+<div class="shell">
+<header class="masthead">
+  <div class="eyebrow">Meta · Scaled Business Growth · 24–25 ago · America/Phoenix</div>
+  <h1>Preparação para o loop</h1>
+  <p>Guia completo: plano de estudo, uma seção por entrevista com case trabalhado, contexto B2B e a cola do dia. Fonte em <code>docs/meta-sbg-interview-prep/</code>.</p>
+</header>
+
+<nav class="docs" aria-label="Seções do guia">
+  <div class="chips" role="tablist">
+<button class="chip" role="tab" id="c-plano" aria-controls="p-plano" aria-selected="true" style="--hue: var(--ink-2)"><span class="n">Plano</span><span class="t">Quinta a terça</span></button>
+<button class="chip" role="tab" id="c-exec" aria-controls="p-exec" aria-selected="false" style="--hue: var(--s1)"><span class="n">Execution</span><span class="t">Seg 12:00 · Victoria B.</span></button>
+<button class="chip" role="tab" id="c-analysis" aria-controls="p-analysis" aria-selected="false" style="--hue: var(--s2)"><span class="n">Analysis</span><span class="t">Seg 13:00 · Blair B.</span></button>
+<button class="chip" role="tab" id="c-sql" aria-controls="p-sql" aria-selected="false" style="--hue: var(--s3)"><span class="n">SQL</span><span class="t">Seg 14:00 · Colin N.</span></button>
+<button class="chip" role="tab" id="c-pratica" aria-controls="p-pratica" aria-selected="false" style="--hue: var(--s3)"><span class="n">Prática SQL</span><span class="t">Dataset executável</span></button>
+<button class="chip" role="tab" id="c-ideation" aria-controls="p-ideation" aria-selected="false" style="--hue: var(--s4)"><span class="n">Ideation</span><span class="t">Ter 12:00 · Autumn C.</span></button>
+<button class="chip" role="tab" id="c-contexto" aria-controls="p-contexto" aria-selected="false" style="--hue: var(--ink-2)"><span class="n">Contexto</span><span class="t">O B2B da Meta</span></button>
+<button class="chip" role="tab" id="c-cola" aria-controls="p-cola" aria-selected="false" style="--hue: var(--warn)"><span class="n">Cola</span><span class="t">Dia da entrevista</span></button>
+</div>
+</nav>
+<section id="p-plano" class="doc" role="tabpanel" aria-labelledby="c-plano" style="--hue: var(--ink-2)">
+  <div class="slug">Quinta a terça</div>
+  <h1 class="doc-title">20/ago (qui) a 24/ago (seg)</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#plano-quinta-20-ago-funda-o-e-a-entrevista-mai">Quinta 20/ago — Fundação e a entrevista mais &quot;fria&quot;</a></li><li><a href="#plano-sexta-21-ago-analysis-sql">Sexta 21/ago — Analysis + SQL</a></li><li><a href="#plano-s-bado-22-ago-ideation-sql-bloco-2">Sábado 22/ago — Ideation + SQL bloco 2</a></li><li><a href="#plano-domingo-23-ago-simula-o-e-descanso">Domingo 23/ago — Simulação e descanso</a></li><li><a href="#plano-segunda-24-ago-dia-d">Segunda 24/ago — Dia D</a></li><li><a href="#plano-ter-a-25-ago">Terça 25/ago</a></li><li><a href="#plano-o-que-n-o-fazer-nesses-4-dias">O que NÃO fazer nesses 4 dias</a></li></ul></nav>
+<p>Regra que organiza tudo: <strong>o que exige produção sua vem primeiro, o que exige
+prática vem depois.</strong> O banco de histórias STAR não se improvisa na véspera;
+raciocínio de case melhora com repetição até a última hora.</p>
+<p>Estimativa: ~3h/dia. Se você só tiver 1h por dia, faça apenas o que está marcado
+com ⭐.</p>
+<hr />
+<h2 id="plano-quinta-20-ago-funda-o-e-a-entrevista-mai">Quinta 20/ago — Fundação e a entrevista mais "fria"</h2>
+<p>A comportamental é a primeira do seu loop e é 100% preparável. Comece por ela.</p>
+<ul>
+<li>⭐ <strong>90 min — Banco de histórias STAR.</strong> Abra <code>04-execution-influence.md</code> e
+  preencha as 8 histórias. Escreva de verdade, em bullets, não "penso nisso
+  depois". Cada história precisa de um <strong>número no Result</strong>.</li>
+<li><strong>30 min — Setup técnico.</strong> Acesse o CoderPad pelo Preparation Hub do Career
+  Profile agora. O guia diz literalmente: <em>"Your first time engaging with the
+  environment should not be during the interview."</em> Teste o botão Run, a aba do
+  AI Assistant e o compartilhamento de tela do Zoom.</li>
+<li><strong>30 min — Job description.</strong> Releia a vaga e escreva em 5 bullets por que
+  você quer <em>esta</em> função (não "por que Meta"). Vai ser perguntado.</li>
+<li><strong>30 min — Dataset de prática.</strong> <code>pip install duckdb</code> e rode
+  <code>python3 practice/run.py</code>. Só explore as tabelas hoje, sem resolver nada.</li>
+</ul>
+<h2 id="plano-sexta-21-ago-analysis-sql">Sexta 21/ago — Analysis + SQL</h2>
+<ul>
+<li>⭐ <strong>60 min — Case de Analysis cronometrado.</strong> Pegue o case trabalhado em
+  <code>02-analysis.md</code>, cubra a solução e resolva falando em voz alta, gravando.
+  Depois assista aos primeiros 5 minutos da sua gravação. É desconfortável e é
+  o exercício de maior retorno da semana.</li>
+<li>⭐ <strong>60 min — SQL, bloco 1.</strong> <code>practice/exercicios.md</code>, exercícios E1, E2, E3 e
+  E6. Cronômetro rodando, narrando em inglês.</li>
+<li><strong>45 min — Árvore de métricas.</strong> Escolha um produto B2B da Meta
+  (<code>05-meta-b2b-contexto.md</code>) e desenhe a árvore de métricas dele à mão, em
+  papel. Sem consultar nada. Depois compare com o documento.</li>
+</ul>
+<h2 id="plano-s-bado-22-ago-ideation-sql-bloco-2">Sábado 22/ago — Ideation + SQL bloco 2</h2>
+<ul>
+<li>⭐ <strong>60 min — Case de Ideation cronometrado.</strong> <code>03-growth-ideation.md</code>, case
+  trabalhado, 45 min de relógio. Grave.</li>
+<li>⭐ <strong>45 min — SQL, bloco 2 e 3.</strong> Exercícios E4, E5, E7, E8. O E8 é o que mais
+  se parece com o que diferencia candidato aprovado.</li>
+<li><strong>45 min — Histórias STAR em voz alta.</strong> Pegue 4 das 8 histórias e conte cada
+  uma em <strong>90 segundos</strong>, cronometrado. A maioria das pessoas leva 4 minutos e
+  perde o entrevistador no minuto 2.</li>
+<li><strong>30 min — Perguntas para os entrevistadores.</strong> Escreva 3 por entrevista, e
+  faça com que sejam diferentes entre si (<code>06-cheatsheet</code> tem um banco).</li>
+</ul>
+<h2 id="plano-domingo-23-ago-simula-o-e-descanso">Domingo 23/ago — Simulação e descanso</h2>
+<ul>
+<li>⭐ <strong>90 min — Simulação completa.</strong> Faça as 3 de segunda em sequência, com os
+  mesmos 15 min de intervalo: comportamental (4 histórias) → Analysis (1 case) →
+  SQL (1 investigação). O objetivo não é acertar, é sentir o cansaço.</li>
+<li><strong>30 min — Revisão dos pontos fracos</strong> que a simulação expôs. Só esses.</li>
+<li><strong>Pare às 18h.</strong> Sério. Véspera de loop não é dia de estudar conteúdo novo;
+  é dia de dormir bem. O retorno de mais uma hora de estudo é menor que o de
+  uma hora de sono.</li>
+</ul>
+<h2 id="plano-segunda-24-ago-dia-d">Segunda 24/ago — Dia D</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>O quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>até 11:00</td>
+<td>Nada de estudo novo. Café da manhã de verdade, caminhada.</td>
+</tr>
+<tr>
+<td>11:15</td>
+<td>Setup: Zoom aberto, screen share testado, filtros e fundo virtual <strong>desligados</strong>, celular no silencioso, água na mesa</td>
+</tr>
+<tr>
+<td>11:40</td>
+<td>Ler <code>06-cheatsheet-dia-da-entrevista.md</code> — só ele</td>
+</tr>
+<tr>
+<td>11:55</td>
+<td>Ler suas 8 histórias STAR em diagonal, sem decorar</td>
+</tr>
+<tr>
+<td><strong>12:00</strong></td>
+<td><strong>Execution Influence &amp; Marketing Depth</strong> (Victoria B.)</td>
+</tr>
+<tr>
+<td>12:45–13:00</td>
+<td>Levantar, andar, beber água, <strong>não</strong> revisar nada. 3 min olhando a árvore de métricas no fim</td>
+</tr>
+<tr>
+<td><strong>13:00</strong></td>
+<td><strong>Analysis</strong> (Blair B.)</td>
+</tr>
+<tr>
+<td>13:45–14:00</td>
+<td>Mesma coisa. Nos últimos 3 min: reler o checklist de SQL</td>
+</tr>
+<tr>
+<td><strong>14:00</strong></td>
+<td><strong>AI-Native SQL</strong> (Colin N.)</td>
+</tr>
+<tr>
+<td>15:00</td>
+<td>Anotar, ainda quente, o que foi perguntado em cada uma. Serve para terça e para o futuro.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plano-ter-a-25-ago">Terça 25/ago</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Horário</th>
+<th>O quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>manhã</td>
+<td>Reler as notas de segunda. Se a Ideation vier de um tema que já apareceu, você tem vantagem</td>
+</tr>
+<tr>
+<td>11:45</td>
+<td>Cheatsheet, seção Ideation</td>
+</tr>
+<tr>
+<td><strong>12:00</strong></td>
+<td><strong>Growth Ideation</strong> (Autumn C.)</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="plano-o-que-n-o-fazer-nesses-4-dias">O que NÃO fazer nesses 4 dias</h2>
+<ul>
+<li>Decorar métricas e nomes de produtos da Meta. Eles dizem que não estão testando isso.</li>
+<li>Preparar respostas palavra por palavra. Soa ensaiado e quebra na primeira
+  pergunta de follow-up — e vão ter follow-ups: <em>"Expect your ideas to be challenged."</em></li>
+<li>Estudar SQL avançado (CTEs recursivas, window functions exóticas). A entrevista
+  é sobre traduzir pergunta de negócio em análise, não sobre sintaxe — e você tem
+  um assistente de IA ali para sintaxe.</li>
+<li>Ignorar o CoderPad até o dia. É o erro mais caro e o mais fácil de evitar.</li>
+</ul>
+</section>
+<section id="p-exec" class="doc" role="tabpanel" aria-labelledby="c-exec" style="--hue: var(--s1)" hidden>
+  <div class="slug">Seg 12:00 · Victoria B.</div>
+  <h1 class="doc-title">Victoria B. · Seg 24/ago, 12:00</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#exec-como-o-star-funciona-de-verdade-a-maiori">Como o STAR funciona de verdade (a maioria erra a proporção)</a></li><li><a href="#exec-banco-de-hist-rias-preencha-antes-de-sex">Banco de histórias — preencha antes de sexta</a></li><li><a href="#exec-perguntas-prov-veis">Perguntas prováveis</a></li><li><a href="#exec-respostas-para-as-situacionais-o-padr-o-">Respostas para as situacionais — o padrão que funciona</a></li><li><a href="#exec-a-pergunta-que-voc-vai-ouvir-e-precisa-a">A pergunta que você vai ouvir e precisa acertar</a></li><li><a href="#exec-perguntas-para-fazer-a-ela-escolha-2">Perguntas para fazer a ela (escolha 2)</a></li><li><a href="#exec-checklist-antes-de-sexta-feira">Checklist antes de sexta-feira</a></li></ul></nav>
+<p><strong>É a primeira do seu loop.</strong> Também é a única 100% preparável com antecedência.
+Prioridade máxima na quinta e sexta.</p>
+<p>Critérios: <strong>AI-Driven Impact &amp; Ownership</strong>, <strong>Drive and Collaboration</strong>,
+<strong>Resilience &amp; Adaptability</strong>, <strong>Communication</strong>. Formato: mistura de perguntas
+comportamentais ("me conte sobre uma vez...") e situacionais ("o que você faria
+se..."). Método pedido explicitamente: <strong>STAR</strong>.</p>
+<hr />
+<h2 id="exec-como-o-star-funciona-de-verdade-a-maiori">Como o STAR funciona de verdade (a maioria erra a proporção)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Tempo</th>
+<th>O erro comum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong>ituation</td>
+<td>15 seg</td>
+<td>Gastar 2 minutos de contexto que ninguém pediu</td>
+</tr>
+<tr>
+<td><strong>T</strong>ask</td>
+<td>15 seg</td>
+<td>Não deixar claro qual era <strong>a sua</strong> responsabilidade</td>
+</tr>
+<tr>
+<td><strong>A</strong>ction</td>
+<td>60 seg</td>
+<td>Dizer "nós" o tempo todo. O entrevistador está avaliando <strong>você</strong></td>
+</tr>
+<tr>
+<td><strong>R</strong>esult</td>
+<td>30 seg</td>
+<td>Terminar sem número, ou sem o aprendizado</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Total: ~2 minutos.</strong> Cronometre. Sério — quase todo mundo leva 4 e perde o
+entrevistador antes do Result, que é a parte que importa.</p>
+<p>Duas regras que valem mais que o resto:
+1. <strong>Diga "eu", não "nós"</strong>, na parte de Action. "Nós alinhamos os times" não diz
+   o que você fez. "Eu levei os dois times para a mesma reunião com uma única
+   planilha de números" diz.
+2. <strong>Todo Result tem um número.</strong> Se você não tem o número exato, use a ordem de
+   grandeza e diga que é estimativa. "Cerca de 30% de redução no tempo de setup,
+   pela minha estimativa" é infinitamente melhor que "melhorou bastante".</p>
+<hr />
+<h2 id="exec-banco-de-hist-rias-preencha-antes-de-sex">Banco de histórias — preencha antes de sexta</h2>
+<p>Você precisa de <strong>8 histórias</strong>. Uma boa história cobre 2 ou 3 perguntas
+diferentes, então 8 cobrem quase tudo que pode ser perguntado.</p>
+<p>Para cada uma, escreva em bullets (não em prosa — prosa vira decoreba):</p>
+<p><code>TÍTULO CURTO (o apelido que você usa para lembrar dela)
+S:  (1 frase — contexto e por que importava)
+T:  (1 frase — o que era SEU trabalho)
+A:  (3–4 bullets — o que VOCÊ fez, na ordem)
+R:  (número + o que você aprendeu)
+Serve para as perguntas: ___, ___</code></p>
+<h3>As 8 que você precisa</h3>
+<p><strong>1. Impacto ponta a ponta.</strong> Um projeto que você identificou, dimensionou,
+executou e mediu. <em>A história mais importante das oito</em> — o guia pede
+explicitamente "owning impactful work end-to-end: opportunity identification,
+channel strategy, execution, and measurement". Se você só tiver tempo para uma,
+que seja esta.</p>
+<p><strong>2. Influenciar sem autoridade.</strong> Você convenceu alguém que não te devia nada —
+idealmente com dados. Quem era, qual era a resistência, o que virou a chave.</p>
+<p><strong>3. Discordância que você perdeu (ou quase).</strong> Alguém discordou e você teve que
+navegar. Bônus enorme se a conclusão foi que <strong>você</strong> estava parcialmente errado
+e mudou de posição com base em dado novo. Isso demonstra maturidade e é raro.</p>
+<p><strong>4. Resultado misto ou fracasso.</strong> Um teste que não deu o esperado. O que você
+fez com isso. <em>"Resilience &amp; Adaptability"</em> é critério avaliado — eles vão
+perguntar. Não escolha um fracasso falso ("trabalhei demais"); escolha um real
+e mostre o que mudou depois.</p>
+<p><strong>5. Ambiguidade.</strong> Você recebeu um objetivo sem caminho definido. Como você
+estruturou do zero.</p>
+<p><strong>6. IA acelerando seu trabalho.</strong> Concreto: o que você usou, para quê, e quanto
+tempo ou escala ganhou. Número.</p>
+<p><strong>7. IA que você não confiou.</strong> A IA deu um resultado e seu julgamento
+prevaleceu — ou você criou um processo de verificação. <em>É citado literalmente no
+guia</em>: "Evaluating when to trust AI output versus when your own judgment needs
+to lead." Muito pouca gente prepara essa história. Prepare.</p>
+<p><strong>8. Comunicar para públicos diferentes.</strong> A mesma análise para engenharia e para
+liderança. Como você mudou a mensagem sem mudar a verdade.</p>
+<blockquote>
+<p><strong>Sobre as histórias de IA:</strong> se você não tem uma história forte de IA no
+trabalho, use os próximos dias para criar uma. Automatize uma análise que você
+faz manualmente, ou use IA para processar um volume de texto que você não
+conseguiria ler. Uma história de três dias atrás contada com honestidade
+("comecei a usar isso recentemente e o que aprendi foi...") vale mais do que
+uma resposta genérica sobre o potencial da IA.</p>
+</blockquote>
+<hr />
+<h2 id="exec-perguntas-prov-veis">Perguntas prováveis</h2>
+<h3>Comportamentais</h3>
+<ol>
+<li>Me conte sobre um projeto que você levou do zero ao resultado medido.</li>
+<li>Fale de uma vez em que você influenciou um parceiro cross-funcional sem
+   autoridade sobre ele.</li>
+<li>Me conte sobre uma discordância com um stakeholder. Como terminou?</li>
+<li>Uma campanha ou programa que não deu o resultado esperado — o que você fez?</li>
+<li>Uma vez em que você teve que mudar de direção no meio do caminho.</li>
+<li>Como você prioriza quando três times querem coisas diferentes de você?</li>
+<li>Me dê um exemplo de decisão que você tomou com dados incompletos.</li>
+<li>Como você usou IA para acelerar seu trabalho? E uma vez em que você não
+   confiou no que ela produziu?</li>
+<li>Uma vez em que você teve que dar uma notícia ruim para a liderança.</li>
+<li>Qual foi o trabalho de maior impacto da sua carreira, e por que esse?</li>
+</ol>
+<h3>Situacionais (o "o que você faria se")</h3>
+<ol>
+<li>Você acha uma oportunidade de crescimento grande, mas produto e engenharia
+    estão comprometidos com outra coisa no trimestre. O que você faz?</li>
+<li>Seu programa está com resultado morno na metade do trimestre e a liderança
+    quer cortar. Como você conduz?</li>
+<li>Um data scientist te traz uma análise cuja conclusão você acha errada. Como
+    você lida — sem ser o marketer que acha que sabe mais que o DS?</li>
+<li>Você tem 3 semanas para lançar em 20 mercados e não dá para testar direito.
+    O que você negocia?</li>
+<li>Duas métricas discordam: adoção subiu, satisfação caiu. O que você faz?</li>
+</ol>
+<hr />
+<h2 id="exec-respostas-para-as-situacionais-o-padr-o-">Respostas para as situacionais — o padrão que funciona</h2>
+<p>Situacional não é STAR. Use este esqueleto de 4 partes:</p>
+<ol>
+<li><strong>O que eu preciso saber primeiro</strong> (1–2 perguntas)</li>
+<li><strong>Como eu decidiria</strong> (o critério, explícito)</li>
+<li><strong>O que eu faria</strong> (a ação, com sequência)</li>
+<li><strong>Como eu saberia que estava errado</strong> (a ressalva)</li>
+</ol>
+<p>Exemplo, para a #12 (<em>"resultado morno, liderança quer cortar"</em>):</p>
+<blockquote>
+<p>"First I'd want to know whether it's underperforming or under-measured — those
+look identical at mid-quarter. If the program has a 28-day conversion window
+and we're reading week-6 numbers, half the effect isn't in the data yet, and
+I'd say that plainly with the cohort curve rather than asking for faith.</p>
+<p>If it's genuinely flat, my criterion is whether the mechanism failed or the
+execution failed. If people aren't opening the message at all, that's
+execution and it's fixable in two weeks. If they're opening and not acting,
+the hypothesis is wrong and I'd rather kill it fast and say so.</p>
+<p>What I wouldn't do is defend it out of ownership. I'd bring one slide: what we
+believed, what we saw, what I think it means, and the one thing I'd change
+before deciding. And I'd name the date I'd come back with an answer — leadership
+pressure is usually about not knowing when, more than about the number."</p>
+</blockquote>
+<p>Esse formato — pergunta, critério, ação, ressalva — funciona para <strong>todas</strong> as
+situacionais. Treine ele uma vez e você tem todas.</p>
+<hr />
+<h2 id="exec-a-pergunta-que-voc-vai-ouvir-e-precisa-a">A pergunta que você vai ouvir e precisa acertar</h2>
+<blockquote>
+<p><strong>"Por que essa vaga? Por que a Meta?"</strong></p>
+</blockquote>
+<p>Não responda com "admiro a escala da Meta". Responda com a <strong>interseção entre o
+que o time faz e o que você já fez</strong>:</p>
+<p>O time descreve o próprio trabalho como: analisar dados e entender mercado para
+dimensionar oportunidade → desenhar estratégia de marketing globalmente escalável
+→ experimentar e iterar → operacionalizar o que funciona.</p>
+<p>Sua resposta em 60 segundos deve encaixar sua experiência nesses quatro
+movimentos, com um exemplo concreto em pelo menos dois deles, e terminar com o
+que especificamente te atrai em fazer isso na escala de milhões de negócios.</p>
+<hr />
+<h2 id="exec-perguntas-para-fazer-a-ela-escolha-2">Perguntas para fazer a ela (escolha 2)</h2>
+<p>Perguntas boas revelam que você já pensou no trabalho:</p>
+<ul>
+<li>"Onde o time acha mais difícil hoje: achar a oportunidade ou operacionalizar o
+  que funciona depois que o teste dá certo?"</li>
+<li>"Como vocês decidem quando um programa que funcionou num mercado vira global?"</li>
+<li>"O loop foi claramente reescrito em torno de AI-native. O que mudou no
+  dia a dia do time nos últimos 12 meses por causa disso?"</li>
+<li>"Como é a divisão de trabalho entre esse time e data science? Onde a linha fica
+  borrada?"</li>
+<li>"O que diferencia alguém que vai bem nesse time de alguém que vai excepcionalmente bem?"</li>
+</ul>
+<hr />
+<h2 id="exec-checklist-antes-de-sexta-feira">Checklist antes de sexta-feira</h2>
+<ul>
+<li>[ ] 8 histórias escritas em bullets</li>
+<li>[ ] Todo Result com número</li>
+<li>[ ] Cada história contada em voz alta em <strong>90 segundos</strong>, cronometrada</li>
+<li>[ ] História #7 (IA que você não confiou) existe de verdade</li>
+<li>[ ] Resposta de "por que essa vaga" ensaiada, com exemplo concreto</li>
+<li>[ ] 2 perguntas para a Victoria escolhidas</li>
+</ul>
+</section>
+<section id="p-analysis" class="doc" role="tabpanel" aria-labelledby="c-analysis" style="--hue: var(--s2)" hidden>
+  <div class="slug">Seg 13:00 · Blair B.</div>
+  <h1 class="doc-title">Blair B. · Seg 24/ago, 13:00</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#analysis-o-framework-6-passos-sempre-a-mesma-orde">O framework: 6 passos, sempre a mesma ordem</a></li><li><a href="#analysis-rvore-de-m-tricas-como-montar">Árvore de métricas: como montar</a></li><li><a href="#analysis-design-de-experimento-o-esqueleto-que-vo">Design de experimento — o esqueleto que você deve conseguir recitar</a></li><li><a href="#analysis-case-trabalhado">Case trabalhado</a></li><li><a href="#analysis-outros-cases-para-treinar-sozinho">Outros cases para treinar sozinho</a></li><li><a href="#analysis-armadilhas-dessa-entrevista">Armadilhas dessa entrevista</a></li></ul></nav>
+<blockquote>
+<p><em>"Conducting exploratory analyses, measurement/test design and data driven
+decision making."</em></p>
+</blockquote>
+<p>Quatro critérios: quebrar problema/métrica, priorização com dados, design de
+experimento, comunicação. Note que <strong>dois dos quatro são sobre estrutura</strong>, não
+sobre estatística.</p>
+<p>Tem CoderPad marcado nesta entrevista. Pode ser só um bloco de notas
+compartilhado — use como rascunho visível da sua árvore de métricas. Escrever a
+estrutura enquanto fala ajuda muito o entrevistador a te seguir.</p>
+<hr />
+<h2 id="analysis-o-framework-6-passos-sempre-a-mesma-orde">O framework: 6 passos, sempre a mesma ordem</h2>
+<p>Decore a ordem, não as palavras. Ela funciona para qualquer case dessa entrevista.</p>
+<h3>1. Clarificar (60–90 seg)</h3>
+<p>Duas ou três perguntas, não dez. As que mais rendem:
+- <em>"What's the business goal behind this — revenue, adoption, retention?"</em>
+- <em>"Which audience are we talking about: advertisers, non-advertisers, developers?"</em>
+- <em>"Is this a diagnosis question ('why did X happen') or a decision question
+  ('should we do Y')?"</em> — isso muda tudo, e raramente é dito.</p>
+<h3>2. Estruturar em voz alta (60 seg)</h3>
+<blockquote>
+<p>"Let me lay out how I'd break this down, then go deep on whichever branch you
+think is most useful."</p>
+</blockquote>
+<p>Peça um minuto se precisar. O guia autoriza: <em>"feel free to ask for a minute."</em>
+Um silêncio de 45 segundos para estruturar é muito melhor que 45 segundos de
+raciocínio desorganizado.</p>
+<h3>3. Árvore de métricas</h3>
+<p>Sempre <strong>multiplicativa</strong>, nunca uma lista. Lista é o que candidato mediano faz;
+árvore multiplicativa permite quantificar e priorizar.</p>
+<h3>4. Priorizar com dados</h3>
+<p>Diga em voz alta o dado que faria você escolher um ramo:</p>
+<blockquote>
+<p>"I'd size each branch first — if activation is 60% and second-campaign rate is
+20%, the second branch holds 4x the upside and I'd start there."</p>
+</blockquote>
+<h3>5. Desenhar a medição</h3>
+<p>Hipótese → unidade de aleatorização → métrica primária → guardrails → tamanho
+de amostra → duração → critério de decisão.</p>
+<h3>6. Recomendar</h3>
+<p>Ação, condição, e o que faria você mudar de ideia.</p>
+<hr />
+<h2 id="analysis-rvore-de-m-tricas-como-montar">Árvore de métricas: como montar</h2>
+<p>A regra: cada nível <strong>multiplica</strong> para chegar no de cima.</p>
+<p><code>Receita de anunciantes na região
+  = Nº de negócios elegíveis
+  × % que cria conta de anúncios                 (aquisição)
+  × % que completa a 1ª campanha                 (ativação)
+  × % que volta para a 2ª campanha               (retenção inicial)
+  × Nº de campanhas por anunciante retido        (frequência)
+  × Gasto médio por campanha                     (monetização)</code></p>
+<p>Isso te dá três coisas de graça:
+1. <strong>Onde olhar</strong> — o ramo com maior queda relativa.
+2. <strong>Quanto vale</strong> — mexer 1pp em cada ramo tem impactos muito diferentes.
+3. <strong>Um vocabulário compartilhado</strong> com o entrevistador para o resto da conversa.</p>
+<p>Frase que usa isso bem:</p>
+<blockquote>
+<p>"Improving activation from 60 to 65 percent moves the same top-line number as
+improving second-campaign rate from 20 to 22 — but the second one is a
+five-point lift versus a two-point lift on a much smaller base, so I'd want to
+know which is cheaper to move before choosing."</p>
+</blockquote>
+<h3>Regras rápidas de métrica</h3>
+<ul>
+<li><strong>Taxa em vez de contagem</strong> quando a base muda (senão você mede crescimento da base).</li>
+<li><strong>Toda métrica precisa de janela.</strong> "Retenção" não significa nada; "% que cria
+  a 2ª campanha em 28 dias" significa.</li>
+<li><strong>Coorte em vez de snapshot</strong> para qualquer coisa de ciclo de vida. Métrica
+  agregada esconde mistura de coortes (o paradoxo de Simpson mora aqui).</li>
+<li><strong>Uma métrica primária, várias de guardrail.</strong> Se você tem duas primárias, não
+  tem nenhuma.</li>
+</ul>
+<hr />
+<h2 id="analysis-design-de-experimento-o-esqueleto-que-vo">Design de experimento — o esqueleto que você deve conseguir recitar</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Pergunta que responde</th>
+<th>Erro comum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hipótese</td>
+<td>O que eu acredito e por quê</td>
+<td>Vaga demais para ser falsa</td>
+</tr>
+<tr>
+<td>Unidade de aleatorização</td>
+<td>Usuário? conta? mercado?</td>
+<td>Randomizar por usuário quando o efeito derrama entre usuários</td>
+</tr>
+<tr>
+<td>Métrica primária</td>
+<td>Como decido</td>
+<td>Escolher uma métrica que não move em 2 semanas</td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td>O que não pode piorar</td>
+<td>Não ter nenhum</td>
+</tr>
+<tr>
+<td>Tamanho de amostra</td>
+<td>Consigo detectar o efeito que me interessa?</td>
+<td>Rodar sem saber o MDE</td>
+</tr>
+<tr>
+<td>Duração</td>
+<td>Cobre o ciclo natural do comportamento?</td>
+<td>3 dias para um comportamento mensal</td>
+</tr>
+<tr>
+<td>Critério de decisão</td>
+<td>O que faço com cada resultado</td>
+<td>"Vamos ver o que dá"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MDE (minimum detectable effect)</strong> é a pergunta mais importante e a mais
+esquecida. Roteiro:</p>
+<blockquote>
+<p>"Before running it, I'd ask what lift would actually be worth shipping. If the
+program only pays for itself at a 3% lift, and my sample only powers me to
+detect 8%, the test can't answer the question and I shouldn't run it as
+designed — I'd either expand the population, extend the duration, or pick a
+more sensitive intermediate metric."</p>
+</blockquote>
+<h3>Quando <strong>não</strong> dá para fazer A/B — e o que fazer no lugar</h3>
+<p>Muito relevante para SBG, porque marketing raramente permite A/B limpo:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Campanha de mídia num país inteiro</td>
+<td><strong>Geo holdout</strong>: mercados pareados, uns recebem, outros não</td>
+</tr>
+<tr>
+<td>Não dá para segurar ninguém</td>
+<td><strong>Switchback</strong>: liga e desliga em janelas de tempo</td>
+</tr>
+<tr>
+<td>Já lançou, sem controle</td>
+<td><strong>Diff-in-diff</strong> contra segmento não exposto e comparável</td>
+</tr>
+<tr>
+<td>Poucas unidades (10 mercados)</td>
+<td><strong>Synthetic control</strong></td>
+</tr>
+<tr>
+<td>Efeito derrama entre usuários</td>
+<td>Randomizar em <strong>cluster</strong> (mercado, agência, vertical)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O guia menciona esse trade-off literalmente: <em>"Effectiveness trades off between
+getting to market quickly and gathering high fidelity test results."</em> Dizer que
+você escolheria um geo holdout de 2 semanas em vez de um A/B perfeito de 8
+semanas — <strong>e explicar por quê</strong> — é exatamente a resposta que eles querem.</p>
+<hr />
+<h2 id="analysis-case-trabalhado">Case trabalhado</h2>
+<p>Cubra a resposta e tente 30 minutos sozinho antes de ler.</p>
+<blockquote>
+<p><strong>"Muitos negócios criam a primeira campanha de anúncios e nunca voltam para a
+segunda. Você é o marketer de Scaled Business Growth. Como você aborda isso?"</strong></p>
+</blockquote>
+<details>
+<summary>Resposta modelo (abra depois de tentar)</summary>
+
+**Clarificar.** "Antes de estruturar: o objetivo é receita ou número de
+anunciantes ativos? São muito diferentes — recuperar SMBs de ticket baixo em
+escala é uma coisa, recuperar anunciantes médios é outra. E estamos falando de
+todos os mercados ou de um específico? Vou assumir receita, globalmente, e me
+concentrar em SMB, mas me corrija."
+
+**Estruturar.** "Quebro em três perguntas: (1) qual o tamanho real do problema,
+(2) *quem* não volta e *por quê*, (3) o que dá para fazer por marketing em
+escala — e como eu provo que funcionou."
+
+**Tamanho.** "Começo com a árvore: elegíveis × ativa conta × completa 1ª campanha
+× volta para a 2ª em 28 dias × campanhas por retido × gasto médio. Quero a taxa
+de 2ª campanha por coorte mensal, não agregada — se ela está caindo ao longo do
+tempo, é um problema de produto ou de mix de aquisição, não de marketing. E quero
+o valor em jogo: se a taxa é 20% e 1pp vale X, sei quanto posso gastar."
+
+**Segmentar (é aqui que se ganha a entrevista).** "Não trato 'quem não volta'
+como um grupo. Corto por:
+- **Resultado da 1ª campanha** — quem teve resultado ruim não volta por um motivo,
+  quem teve resultado bom e não voltou é um problema completamente diferente e
+  muito mais barato de resolver;
+- **Onde parou** — nunca terminou o setup, terminou e não gastou, gastou e parou;
+- **Vertical e ticket** — e-commerce sazonal versus serviço local não se comportam igual;
+- **Origem** — self-serve, parceiro, agência;
+- **Tempo desde a última campanha** — 7 dias é reengajamento, 90 dias é reaquisição.
+
+Minha hipótese principal: os dois maiores grupos são 'teve resultado ruim e
+desistiu' e 'teve resultado bom mas não tem o hábito nem o gatilho para voltar'.
+O segundo é o alvo natural de marketing em escala, porque a barreira é atenção e
+oportunidade, não valor do produto."
+
+**Priorizar.** "Priorizo por tamanho × probabilidade de mover × custo de alcançar.
+O segmento 'bom resultado, não voltou' provavelmente ganha nos três: base grande,
+já provou que o produto funciona para ele, e é alcançável por canais próprios —
+email, in-product, notificação — que custam quase nada em escala."
+
+**Intervenção.** "Programa de reengajamento disparado por gatilho, não por
+calendário: quando a campanha do negócio termina com resultado acima de um limiar,
+ele recebe em 48h um resumo do que aconteceu, traduzido em linguagem de negócio,
+com um caminho de um clique para repetir a campanha com a mesma configuração. O
+insight é que a fricção não é convencer — é reconstruir a campanha do zero."
+
+**Medição.** "Holdout de 10% dos elegíveis, aleatorizado por conta de anúncios.
+Primária: % que cria a 2ª campanha em 28 dias após o gatilho. Secundária: receita
+incremental por conta em 28 dias. Guardrails: taxa de opt-out de email e
+descadastro de notificação — não quero comprar 2ª campanha ao custo de queimar o
+canal. Duração de 6 semanas, para dar 28 dias de janela a quem entrou no fim. E
+antes de rodar eu pergunto qual lift paga o programa; se for 2pp e minha amostra
+só detecta 5pp, eu mudo o desenho antes de gastar seis semanas."
+
+**Onde a IA entra.** "Dois lugares. Primeiro, classificar em escala por que cada
+campanha teve desempenho ruim — isso hoje é análise manual e não escala para
+milhões de negócios. Segundo, personalizar o resumo por vertical e por resultado
+sem produzir mil variantes à mão. O que eu **não** deixaria a IA decidir é o
+critério de quem entra no programa e o limiar de 'bom resultado' — isso é
+julgamento de negócio, precisa ser auditável, e um erro aí manda a mensagem
+errada para milhões de negócios de uma vez."
+
+**Fechamento.** "Resumindo: dimensiono o problema pela árvore, corto pelo
+resultado da primeira campanha porque é o corte que muda a intervenção, ataco
+primeiro o segmento 'funcionou mas não voltou' por ser grande e barato, e provo
+com holdout tendo opt-out como guardrail. Se o holdout não mostrar lift, minha
+próxima hipótese é que o problema é de produto — fricção para recriar campanha —
+e não de comunicação, e aí a conversa muda de dono."
+
+</details>
+
+<hr />
+<h2 id="analysis-outros-cases-para-treinar-sozinho">Outros cases para treinar sozinho</h2>
+<ol>
+<li>Adoção de uma ferramenta B2B nova caiu 15% mês contra mês. Diagnostique.</li>
+<li>Você tem orçamento para reengajar 1 milhão de negócios, mas só consegue
+   alcançar 200 mil. Como escolhe?</li>
+<li>Uma campanha de marketing mostrou +12% de adoção, mas só rodou nos EUA e sem
+   controle. O que você conclui e o que faz a seguir?</li>
+<li>Como você mediria o sucesso de um programa de educação para desenvolvedores?</li>
+<li>O time de produto quer lançar em todos os mercados sem teste, para ir rápido.
+   Você discorda. Como conduz a conversa? (Este é meio Analysis, meio Execution —
+   e um ótimo ensaio para as duas.)</li>
+</ol>
+<hr />
+<h2 id="analysis-armadilhas-dessa-entrevista">Armadilhas dessa entrevista</h2>
+<ul>
+<li><strong>Pular para a solução.</strong> Se você propõe intervenção antes de dimensionar o
+  problema, perde "Data-Driven Prioritization" inteiro.</li>
+<li><strong>Listar métricas em vez de estruturar.</strong> Dez métricas soltas valem menos que
+  uma árvore de quatro níveis.</li>
+<li><strong>Esquecer os guardrails.</strong> Todo programa de marketing tem um custo escondido:
+  opt-out, fadiga de canal, canibalização.</li>
+<li><strong>Fingir certeza sobre a Meta.</strong> <em>"It's okay not to know everything."</em> Diga a
+  premissa e siga.</li>
+<li><strong>Não fechar.</strong> Reserve os últimos 3 minutos para resumir em três frases.</li>
+</ul>
+</section>
+<section id="p-sql" class="doc" role="tabpanel" aria-labelledby="c-sql" style="--hue: var(--s3)" hidden>
+  <div class="slug">Seg 14:00 · Colin N.</div>
+  <h1 class="doc-title">Colin N. · Seg 24/ago, 14:00</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#sql-o-modelo-mental-que-resolve-essa-entrevi">O modelo mental que resolve essa entrevista</a></li><li><a href="#sql-o-roteiro-dos-45-minutos">O roteiro dos 45 minutos</a></li><li><a href="#sql-como-usar-o-ai-assistant-sendo-avaliado-">Como usar o AI Assistant sendo avaliado por isso</a></li><li><a href="#sql-sql-que-voc-precisa-ter-na-ponta-da-l-ng">SQL que você precisa ter na ponta da língua</a></li><li><a href="#sql-checklist-mental-durante-a-entrevista">Checklist mental durante a entrevista</a></li><li><a href="#sql-pr-tica">Prática</a></li></ul></nav>
+<blockquote>
+<p><em>"While you will use SQL, the focus is on your ability to identify key metrics,
+translate business concepts into analysis plans, and leverage an integrated AI
+Assistant."</em></p>
+</blockquote>
+<p>Traduzindo: <strong>não é uma entrevista de SQL.</strong> É uma entrevista de investigação
+analítica onde o SQL é a ferramenta e a IA é uma colega júnior muito rápida que
+você precisa supervisionar em voz alta.</p>
+<p>Os 4 critérios: SQL Fluency, AI Fluency, Analytical Thinking, Communication.
+Repare que só um deles é sobre SQL.</p>
+<hr />
+<h2 id="sql-o-modelo-mental-que-resolve-essa-entrevi">O modelo mental que resolve essa entrevista</h2>
+<p>Você não é o programador. Você é o <strong>analista sênior fazendo pair programming com
+um júnior</strong>. O entrevistador está avaliando como você conduz esse par:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>O júnior (a IA) faz</th>
+<th>Você faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escreve a sintaxe</td>
+<td>Define a pergunta que vale a pena responder</td>
+</tr>
+<tr>
+<td>Sugere um JOIN</td>
+<td>Verifica o grão das tabelas antes de aceitar</td>
+</tr>
+<tr>
+<td>Devolve um número</td>
+<td>Pergunta se o número faz sentido, e por quê</td>
+</tr>
+<tr>
+<td>Vai rápido</td>
+<td>Decide a ordem das perguntas</td>
+</tr>
+</tbody>
+</table></div>
+<p>O anti-padrão que reprova: colar o enunciado no assistente, rodar o que voltou,
+ler o resultado em voz alta. Isso demonstra zero dos quatro critérios.</p>
+<hr />
+<h2 id="sql-o-roteiro-dos-45-minutos">O roteiro dos 45 minutos</h2>
+<h3>0–5 min · Escopo (não escreva SQL ainda)</h3>
+<p>Faça 2 ou 3 perguntas de verdade. Boas perguntas aqui:</p>
+<ul>
+<li><em>"What's the grain of each table — is <code>settings</code> a daily snapshot or an event log?"</em></li>
+<li><em>"Is <code>ds</code> the send date or the event date? Are these partitions complete for the full window?"</em></li>
+<li><em>"When you say 'drop', over what baseline — week over week, or versus a forecast?"</em></li>
+<li><em>"Who's asking, and what decision hangs on the answer?"</em></li>
+</ul>
+<p>Depois <strong>diga o plano antes de escrever qualquer coisa</strong>:</p>
+<blockquote>
+<p>"Here's how I want to attack this. First, size the drop and check whether it's
+a gradual decline or a step change — those have completely different causes.
+Second, segment until I isolate where it's happening. Third, run data quality
+checks before I trust any of it. Only then do I go after the why. Does that
+ordering make sense to you, or is there somewhere you'd rather I start?"</p>
+</blockquote>
+<p>Essa última pergunta é de graça e ganha pontos: mostra colaboração e te dá um
+sinal do que o entrevistador quer ver.</p>
+<h3>5–15 min · Dimensionar e localizar</h3>
+<p>Duas queries. A primeira quantifica, a segunda segmenta. Sempre nessa ordem.</p>
+<h3>15–20 min · Qualidade de dados — <strong>antes</strong> de concluir</h3>
+<p>Este é o bloco que a maioria dos candidatos pula, e o guia menciona
+explicitamente ("surfaces data quality issues"). Rode e comente:</p>
+<p>```sql
+-- 1. a chave é única mesmo?
+SELECT COUNT(*) AS linhas, COUNT(DISTINCT send_id) AS chaves FROM notif_sends;</p>
+<p>-- 2. integridade referencial
+SELECT COUNT(*) FROM notif_sends s
+LEFT JOIN users u USING (user_id) WHERE u.user_id IS NULL;</p>
+<p>-- 3. partições completas? (um dia vazio parece uma queda)
+SELECT ds, COUNT(*) FROM notif_sends GROUP BY 1 ORDER BY 1;</p>
+<p>-- 4. timestamps possíveis?
+SELECT COUNT(*) FROM notif_events e JOIN notif_sends s USING (send_id)
+WHERE e.event_ts &lt; s.sent_at;</p>
+<p>-- 5. a janela está completa no fim? (o último dia quase sempre está parcial)
+SELECT MAX(ds), COUNT(DISTINCT ds) FROM notif_sends;
+```</p>
+<p>Frase para dizer: <em>"Before I read anything into this, let me sanity-check the
+data — a missing partition looks exactly like a drop, and I don't want to send
+the PM chasing a logging bug thinking it's user behavior."</em></p>
+<h3>20–35 min · O porquê</h3>
+<p>Aqui você testa a hipótese com dados, não com opinião. Se achar uma causa,
+<strong>não pare</strong>. Pergunte: <em>"is this the whole drop, or only part of it?"</em> Quase
+sempre há duas coisas acontecendo, e achar a segunda é o que diferencia.</p>
+<h3>35–45 min · O "so what"</h3>
+<p>Feche com três frases, nesta ordem:</p>
+<ol>
+<li><strong>O que está acontecendo</strong> (o número).</li>
+<li><strong>O que fazer segunda de manhã</strong> (a ação, com dono).</li>
+<li><strong>O que você não sabe ainda</strong> (a ressalva + o teste que resolveria).</li>
+</ol>
+<blockquote>
+<p>"Two things are happening. One is a step change on July 15th, push only, Brazil
+and India — that's ~70% of that segment's volume and it looks like a delivery
+or logging bug, so my first move is a message to the push infra team asking
+what shipped on the 14th. The other is a slow bleed: opt-out rate went from 1%
+to 23% over eight weeks, and opt-out hazard scales with send frequency. That
+second one is the expensive problem, because an opt-out doesn't cost one click,
+it costs every future click from that user. What I'd want before recommending a
+frequency cap is a holdout — everything I just showed you is observational."</p>
+</blockquote>
+<hr />
+<h2 id="sql-como-usar-o-ai-assistant-sendo-avaliado-">Como usar o AI Assistant sendo avaliado por isso</h2>
+<h3>Prompts que demonstram competência</h3>
+<p>Prompt fraco (não faça):</p>
+<blockquote>
+<p>"find why notifications dropped"</p>
+</blockquote>
+<p>Prompt forte (faça, e <strong>leia em voz alta enquanto digita</strong>):</p>
+<blockquote>
+<p>"Given tables notif_sends(send_id, user_id, ds, notif_type, channel, sent_at)
+and users(user_id, country), write DuckDB SQL that returns daily send counts
+split by channel and country, for ds between 2026-06-01 and 2026-07-31, plus a
+pre/post average around 2026-07-15. Assume send_id may have duplicates — count
+distinct. Order by the percentage change ascending."</p>
+</blockquote>
+<p>O que esse prompt demonstra: você sabe o schema, você já pensou no grão, você já
+sabe qual é a saída esperada, você antecipou um problema de dados. O entrevistador
+vê tudo isso.</p>
+<h3>O ritual em 4 passos (repita a cada query)</h3>
+<ol>
+<li><strong>Diga o que espera</strong> antes de rodar: <em>"this should give me about 60 rows,
+   one per day, and I expect push in BR to fall off a cliff mid-July."</em></li>
+<li><strong>Rode.</strong></li>
+<li><strong>Confira contra a expectativa.</strong> Bateu? Não bateu? Por quê?</li>
+<li><strong>Diga o "so what"</strong> em uma frase antes de partir para a próxima.</li>
+</ol>
+<h3>Quando a IA errar — e ela vai</h3>
+<p>Isso é uma oportunidade, não um problema. O guia lista "Managing AI Hallucinations"
+como competência avaliada. Roteiro:</p>
+<blockquote>
+<p>"That's not right — it's joining sends to events on user_id and ds, which
+fans out the rows because a user can get several notifications in a day. The
+join key has to be send_id. Let me fix that and re-run to check the row count
+comes back down."</p>
+</blockquote>
+<p>Você acabou de demonstrar: entende o código gerado, entende o grão, e corrige com
+raciocínio em vez de tentativa e erro. Vale mais do que a query ter saído certa
+de primeira.</p>
+<h3>Erros de IA mais comuns nesse tipo de análise (saiba reconhecer)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Erro</th>
+<th>Como aparece</th>
+<th>Como você pega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fan-out no JOIN</td>
+<td>Contagens muito maiores que o esperado</td>
+<td>Comparar <code>COUNT(*)</code> antes e depois do join</td>
+</tr>
+<tr>
+<td>Ignorar duplicatas</td>
+<td>Métricas infladas de forma consistente</td>
+<td><code>COUNT(*)</code> vs <code>COUNT(DISTINCT chave)</code></td>
+</tr>
+<tr>
+<td>Snapshot tratado como evento</td>
+<td>Opt-outs contados N vezes</td>
+<td>Perguntar o grão; usar <code>LAG</code> para pegar a transição</td>
+</tr>
+<tr>
+<td>Vazamento temporal</td>
+<td>Correlação absurdamente forte</td>
+<td>Perguntar: essa variável existia <em>antes</em> do desfecho?</td>
+</tr>
+<tr>
+<td>Função de outro dialeto</td>
+<td>Erro de sintaxe</td>
+<td>Ler o erro, não repromptar cego</td>
+</tr>
+<tr>
+<td>Divisão por zero / NULL</td>
+<td><code>NULL</code> no meio do resultado</td>
+<td><code>NULLIF(denominador, 0)</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="sql-sql-que-voc-precisa-ter-na-ponta-da-l-ng">SQL que você precisa ter na ponta da língua</h2>
+<p>Não precisa decorar sintaxe (a IA escreve), mas precisa <strong>reconhecer o padrão
+certo</strong> para cada pergunta de negócio:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pergunta de negócio</th>
+<th>Padrão SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Isso caiu?"</td>
+<td>agregação por data + <code>LAG()</code> para variação</td>
+</tr>
+<tr>
+<td>"Onde caiu?"</td>
+<td><code>GROUP BY</code> dimensão + comparação pré/pós</td>
+</tr>
+<tr>
+<td>"Quantos % passaram da etapa A pra B?"</td>
+<td><code>COUNT(DISTINCT ...) FILTER (WHERE ...)</code> sobre a mesma chave</td>
+</tr>
+<tr>
+<td>"Isso muda com o tempo desde o cadastro?"</td>
+<td>coorte: <code>date_diff</code> entre evento e <code>signup_date</code>, <code>GROUP BY</code> bucket</td>
+</tr>
+<tr>
+<td>"Quem recebe mais X faz mais Y?"</td>
+<td>window <code>SUM() OVER (PARTITION BY user ORDER BY ds ROWS BETWEEN n PRECEDING AND 1 PRECEDING)</code></td>
+</tr>
+<tr>
+<td>"Quando o usuário mudou de estado?"</td>
+<td><code>LAG(estado) OVER (PARTITION BY user ORDER BY ds)</code></td>
+</tr>
+<tr>
+<td>"Top N por grupo"</td>
+<td><code>ROW_NUMBER() OVER (PARTITION BY grupo ORDER BY métrica DESC)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>O <code>ROWS BETWEEN n PRECEDING AND 1 PRECEDING</code> é o detalhe que separa uma análise
+correta de uma errada.</strong> Se você incluir o dia atual ao medir "volume antes do
+opt-out", você está usando o futuro para prever o passado. Diga isso em voz alta
+se usar — é exatamente o tipo de rigor que eles procuram.</p>
+<hr />
+<h2 id="sql-checklist-mental-durante-a-entrevista">Checklist mental durante a entrevista</h2>
+<ul>
+<li>[ ] Perguntei o grão de cada tabela antes de dar <code>JOIN</code>?</li>
+<li>[ ] Disse minha expectativa antes de apertar Run?</li>
+<li>[ ] Rodei DQ checks <strong>antes</strong> de concluir?</li>
+<li>[ ] Usei <code>COUNT(DISTINCT chave)</code> onde pode haver duplicata?</li>
+<li>[ ] Minha janela temporal exclui o período parcial do fim?</li>
+<li>[ ] Falei um "so what" por query, sem esperarem me perguntar?</li>
+<li>[ ] Procurei a <strong>segunda</strong> causa depois de achar a primeira?</li>
+<li>[ ] Terminei com ação + ressalva + teste?</li>
+</ul>
+<hr />
+<h2 id="sql-pr-tica">Prática</h2>
+<p>Tudo isso está montado para você rodar de verdade em <a href="#" data-goto="c-pratica"><code>practice/</code></a>:
+dataset com o cenário de notificações, cinco problemas de qualidade de dados
+plantados, duas causas distintas para achar, e soluções comentadas com o "so what"
+de cada uma.</p>
+<p><code>bash
+pip install duckdb
+python3 practice/run.py</code></p>
+</section>
+<section id="p-pratica" class="doc" role="tabpanel" aria-labelledby="c-pratica" style="--hue: var(--s3)" hidden>
+  <div class="slug">Dataset executável</div>
+  <h1 class="doc-title">AI-Native SQL: Notification Engagement</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#pratica-setup">Setup</a></li><li><a href="#pratica-tabelas">Tabelas</a></li><li><a href="#pratica-como-treinar-fa-a-isto-n-o-s-leia">Como treinar (faça isto, não só leia)</a></li><li><a href="#pratica-bloco-1-a-investiga-o-o-prompt-real">Bloco 1 — A investigação (o prompt real)</a></li><li><a href="#pratica-bloco-2-a-hip-tese">Bloco 2 — A hipótese</a></li><li><a href="#pratica-bloco-3-a-recomenda-o-aqui-que-se-ganha-">Bloco 3 — A recomendação (é aqui que se ganha ou perde)</a></li><li><a href="#pratica-autoavalia-o">Autoavaliação</a></li></ul></nav>
+<p>Este é o cenário que o próprio prep guide da Meta cita como exemplo. O dataset
+aqui reproduz ele, com problemas de qualidade de dados plantados de propósito.</p>
+<h2 id="pratica-setup">Setup</h2>
+<p><code>bash
+pip install duckdb
+cd docs/meta-sbg-interview-prep/practice
+python3 run.py            # constrói o banco e abre um REPL</code></p>
+<h2 id="pratica-tabelas">Tabelas</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tabela</th>
+<th>Colunas</th>
+<th>Grão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td><code>user_id, country, account_type, signup_date, primary_surface</code></td>
+<td>1 linha por usuário</td>
+</tr>
+<tr>
+<td><code>notif_sends</code></td>
+<td><code>send_id, user_id, ds, notif_type, channel, sent_at</code></td>
+<td>1 linha por envio</td>
+</tr>
+<tr>
+<td><code>notif_events</code></td>
+<td><code>send_id, user_id, ds, event_type, event_ts</code></td>
+<td>1 linha por evento (<code>delivered</code>/<code>viewed</code>/<code>clicked</code>/<code>dismissed</code>)</td>
+</tr>
+<tr>
+<td><code>notif_settings</code></td>
+<td><code>ds, user_id, channel, is_enabled</code></td>
+<td><strong>snapshot diário</strong> por usuário</td>
+</tr>
+</tbody>
+</table></div>
+<p>Janela: <code>ds</code> de <strong>2026-06-01</strong> a <strong>2026-07-31</strong>.</p>
+<blockquote>
+<p><code>notif_settings</code> ser snapshot diário e não log de eventos é de propósito.
+Perguntar "essa tabela é snapshot ou evento?" é exatamente o tipo de
+pergunta que separa candidato bom de candidato ótimo.</p>
+</blockquote>
+<hr />
+<h2 id="pratica-como-treinar-fa-a-isto-n-o-s-leia">Como treinar (faça isto, não só leia)</h2>
+<ol>
+<li>Cronômetro em <strong>45 minutos</strong>. Compartilhe a tela com você mesmo, grave o áudio.</li>
+<li><strong>Narre em voz alta</strong> o tempo todo, em inglês. O critério "Communication"
+   está sendo avaliado tanto quanto o SQL.</li>
+<li>Use um assistente de IA para escrever o SQL — é isso que a entrevista pede.
+   Mas <strong>antes de rodar</strong>, diga em voz alta o que a query deveria retornar.
+   Se o resultado não bater com sua expectativa, você achou um bug (seu ou da IA).</li>
+<li>Só depois abra <code>solucoes.sql</code>.</li>
+</ol>
+<hr />
+<h2 id="pratica-bloco-1-a-investiga-o-o-prompt-real">Bloco 1 — A investigação (o prompt real)</h2>
+<blockquote>
+<p>"The team observed a drop in notifications sent. What steps would you take
+to investigate?"</p>
+</blockquote>
+<p><strong>E1.</strong> A queda é real? Quantifique e diga se é gradual ou uma quebra abrupta.
+Cuidado com o período parcial no fim da janela.</p>
+<p><strong>E2.</strong> Isole o segmento. Corte por canal, país e tipo. Você procura o
+segmento que muda de <strong>nível</strong> num dia específico — não o que decai devagar.
+Ache a data exata.</p>
+<p><strong>E3.</strong> Decomponha: <code>envios = usuários elegíveis × envios por usuário elegível</code>.
+Qual dos dois está caindo? (Spoiler: os dois, por motivos diferentes. Achar
+isso é o ponto do exercício.)</p>
+<p><strong>E6.</strong> <em>Faça este antes de concluir qualquer coisa.</em> Rode seus checks de
+qualidade de dados. Existem <strong>cinco</strong> problemas plantados. Ache pelo menos
+quatro. Dica de onde procurar: chave duplicada, integridade referencial,
+partição vazia, timestamps impossíveis, janela incompleta.</p>
+<h2 id="pratica-bloco-2-a-hip-tese">Bloco 2 — A hipótese</h2>
+<blockquote>
+<p>"Users are overwhelmed and turning notifications off. Determine if this is
+happening and why."</p>
+</blockquote>
+<p><strong>E4.</strong> Monte o funil <code>sent → delivered → viewed → clicked</code> por canal.
+(Atenção: a tabela tem duplicatas. Sua contagem está certa?)</p>
+<p><strong>E5.</strong> Teste a hipótese: o hazard diário de opt-out cresce com o volume
+recebido nos últimos 7 dias? Cuidado com dois erros clássicos:
+- olhar o volume <strong>do mesmo dia</strong> em vez do volume <strong>anterior</strong> (vazamento
+  temporal — o usuário já tinha saído);
+- contar quem já estava desligado como "em risco" no denominador.</p>
+<h2 id="pratica-bloco-3-a-recomenda-o-aqui-que-se-ganha-">Bloco 3 — A recomendação (é aqui que se ganha ou perde)</h2>
+<p><strong>E7.</strong> Traduza para valor: quanto custa <strong>um</strong> opt-out, em cliques futuros?</p>
+<p><strong>E8.</strong> Junte E5 e E7. O envio marginal cria ou destrói valor? Coloque
+retorno e custo na mesma unidade e chegue a um número. Depois diga em voz
+alta a ressalva causal e desenhe o teste que resolveria.</p>
+<hr />
+<h2 id="pratica-autoavalia-o">Autoavaliação</h2>
+<p>Marque honestamente depois de rodar o exercício cronometrado:</p>
+<ul>
+<li>[ ] Fiz <strong>pelo menos uma</strong> pergunta clarificadora antes de escrever SQL</li>
+<li>[ ] Falei do grão de cada tabela antes de dar <code>JOIN</code></li>
+<li>[ ] Rodei checks de DQ <strong>antes</strong> de concluir, não depois</li>
+<li>[ ] Achei as duas causas distintas (não parei na primeira)</li>
+<li>[ ] Falei o "so what" de cada query em uma frase, sem ser perguntado</li>
+<li>[ ] Usei a IA e <strong>revisei</strong> o output dela em voz alta em vez de só rodar</li>
+<li>[ ] Terminei com uma recomendação e o teste que a validaria</li>
+<li>[ ] Disse a ressalva causal sem o entrevistador precisar cutucar</li>
+</ul>
+</section>
+<section id="p-ideation" class="doc" role="tabpanel" aria-labelledby="c-ideation" style="--hue: var(--s4)" hidden>
+  <div class="slug">Ter 12:00 · Autumn C.</div>
+  <h1 class="doc-title">Autumn C. · Ter 25/ago, 12:00</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#ideation-a-estrutura-dos-45-minutos">A estrutura dos 45 minutos</a></li><li><a href="#ideation-eixos-para-gerar-amplitude-escolha-um-e-">Eixos para gerar amplitude (escolha UM e seja sistemático)</a></li><li><a href="#ideation-priorizar-sem-virar-consultoria-gen-rica">Priorizar sem virar consultoria genérica</a></li><li><a href="#ideation-profundidade-o-roteiro-de-6-partes">Profundidade: o roteiro de 6 partes</a></li><li><a href="#ideation-ai-a-parte-nova-e-ela-obrigat-ria-aqui">AI: a parte nova, e ela é obrigatória aqui</a></li><li><a href="#ideation-case-trabalhado">Case trabalhado</a></li><li><a href="#ideation-frases-que-salvam">Frases que salvam</a></li></ul></nav>
+<blockquote>
+<p><em>"It's not about arriving at the correct answer, but rather how you approach
+the problem, articulate tradeoffs, and work towards solutions."</em></p>
+</blockquote>
+<p>Critérios: <strong>Breadth</strong> (leque amplo de ideias boas e viáveis), <strong>Depth</strong> (levar
+uma ideia do conceito à execução com métricas), <strong>Data Driven</strong>, <strong>Communication</strong>.</p>
+<p>O erro que reprova nessa entrevista tem nome: dar 3 ideias óbvias e parar. O
+segundo erro é dar 15 ideias sem aprofundar nenhuma. <strong>Você precisa dos dois
+movimentos, nessa ordem: abrir e depois fechar.</strong></p>
+<p>Como você é a última entrevista do loop e ela é na terça, você tem uma vantagem:
+anote na segunda o que foi perguntado e revise antes.</p>
+<hr />
+<h2 id="ideation-a-estrutura-dos-45-minutos">A estrutura dos 45 minutos</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tempo</th>
+<th>O quê</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3 min</td>
+<td>Clarificar + declarar premissas</td>
+<td>Sem isso você resolve o problema errado</td>
+</tr>
+<tr>
+<td>3–5 min</td>
+<td><strong>Pedir um minuto</strong> e escolher um eixo de organização</td>
+<td>O guia autoriza. Use</td>
+</tr>
+<tr>
+<td>5–20 min</td>
+<td><strong>Breadth</strong>: 8–12 ideias organizadas pelo eixo</td>
+<td>Aqui se ganha "Breadth of Ideas"</td>
+</tr>
+<tr>
+<td>20–25 min</td>
+<td>Priorizar, em voz alta, com critério explícito</td>
+<td>Aqui se ganha "Data Driven"</td>
+</tr>
+<tr>
+<td>25–40 min</td>
+<td><strong>Depth</strong>: uma ideia do conceito ao lançamento</td>
+<td>Aqui se ganha "Depth of Ideas"</td>
+</tr>
+<tr>
+<td>40–45 min</td>
+<td>Riscos, o que te faria matar a ideia, suas perguntas</td>
+<td>Aqui se ganha maturidade</td>
+</tr>
+</tbody>
+</table></div>
+<p>A transição explícita entre breadth e depth é importante. Diga:</p>
+<blockquote>
+<p>"That's my landscape. Let me now pick one and take it all the way through —
+want me to go with the one I think is highest-value, or is there one you'd
+rather see me develop?"</p>
+</blockquote>
+<hr />
+<h2 id="ideation-eixos-para-gerar-amplitude-escolha-um-e-">Eixos para gerar amplitude (escolha UM e seja sistemático)</h2>
+<p>Ser sistemático é o que faz 10 ideias parecerem análise em vez de brainstorm.</p>
+<p><strong>Eixo 1 — Funil / jornada</strong> <em>(o mais seguro, funciona quase sempre)</em>
+Descoberta → Consideração → Setup → Primeiro valor → Hábito → Expansão → Advocacia.
+Duas ideias por etapa e você tem 12 sem repetir.</p>
+<p><strong>Eixo 2 — Alavancas de crescimento</strong>
+Aquisição · Ativação · Retenção · Receita · Referência · Ressurreição.</p>
+<p><strong>Eixo 3 — Canal</strong>
+Produto (in-app, notificação) · Próprios (email, WhatsApp, Business Suite) ·
+Pagos · Parceiros e agências · Comunidade e criadores · Vendas · Conteúdo e educação.</p>
+<p><strong>Eixo 4 — Segmento</strong>
+Novo vs. existente · SMB vs. médio porte · por vertical · por mercado ·
+self-serve vs. assistido · anunciante vs. não-anunciante vs. desenvolvedor.</p>
+<p><strong>Eixo 5 — Fricção vs. Motivação</strong>
+Metade das ideias remove barreiras, metade cria razões para agir. Esse eixo é
+menos usado por candidatos e costuma render as ideias mais interessantes.</p>
+<blockquote>
+<p><strong>Dica:</strong> anuncie o eixo antes de listar. <em>"I'll organize by stage of the
+journey, because the barriers are genuinely different at each one — that keeps
+me from generating five versions of the same idea."</em> Isso é comunicação
+estruturada, o critério que aparece nas 4 entrevistas.</p>
+</blockquote>
+<hr />
+<h2 id="ideation-priorizar-sem-virar-consultoria-gen-rica">Priorizar sem virar consultoria genérica</h2>
+<p>Não diga "impacto versus esforço" e pare. Diga o critério <strong>e o dado</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>A pergunta</th>
+<th>O dado que decidiria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tamanho</td>
+<td>Quantos negócios são afetados?</td>
+<td>Contagem do segmento na árvore de métricas</td>
+</tr>
+<tr>
+<td>Alavanca</td>
+<td>Quanto a métrica pode se mover?</td>
+<td>Gap versus o melhor segmento comparável</td>
+</tr>
+<tr>
+<td>Escalabilidade</td>
+<td>Funciona em 30 mercados e 10 idiomas?</td>
+<td>Custo marginal por negócio alcançado</td>
+</tr>
+<tr>
+<td>Velocidade</td>
+<td>Dá para testar em 4 semanas?</td>
+<td>Dependências de eng/produto</td>
+</tr>
+<tr>
+<td>Reversibilidade</td>
+<td>Se der errado, o que quebra?</td>
+<td>Guardrails, risco de canal</td>
+</tr>
+</tbody>
+</table></div>
+<p>E então <strong>escolha</strong>, com número inventado mas explícito:</p>
+<blockquote>
+<p>"I'd start with the second one. It hits roughly 40% of the base versus 5% for
+the first, it's owned-channel so the marginal cost is near zero, and I can test
+it in four weeks without engineering. The first idea probably has a bigger
+ceiling, but it needs a product change and I'd rather learn something in four
+weeks than bet a quarter."</p>
+</blockquote>
+<p>Se você não tem os números, <strong>invente e diga que inventou</strong>. O guia manda:
+<em>"State your assumption and why you think that is a valid assumption."</em></p>
+<hr />
+<h2 id="ideation-profundidade-o-roteiro-de-6-partes">Profundidade: o roteiro de 6 partes</h2>
+<p>Ao aprofundar uma ideia, cubra nesta ordem:</p>
+<ol>
+<li><strong>Insight</strong> — que comportamento você está explorando? (não "vamos mandar email")</li>
+<li><strong>Mecânica</strong> — quem recebe o quê, quando, disparado por qual gatilho</li>
+<li><strong>Métrica de sucesso</strong> — uma primária, com janela, e os guardrails</li>
+<li><strong>Teste</strong> — unidade de aleatorização, holdout, MDE, duração</li>
+<li><strong>Escala</strong> — o que acontece na versão 30 mercados / 10 idiomas / 5 milhões de negócios</li>
+<li><strong>Risco</strong> — o que te faria matar isso</li>
+</ol>
+<p>O item 5 é o que a maioria esquece, e <strong>"Scaled" está no nome do time</strong>. Uma ideia
+que só funciona com curadoria manual não é uma ideia para esse time — a menos que
+você explique como automatizá-la.</p>
+<hr />
+<h2 id="ideation-ai-a-parte-nova-e-ela-obrigat-ria-aqui">AI: a parte nova, e ela é obrigatória aqui</h2>
+<p>O guia adicionou um bullet inteiro sobre isso: <em>"As you brainstorm growth ideas,
+consider how AI tools and automation could scale your solutions."</em></p>
+<p>Não jogue "e podemos usar IA" no fim. Amarre a IA na <strong>restrição específica</strong> que
+ela remove:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Restrição real do trabalho</th>
+<th>O que a IA destrava</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Personalizar para 200 verticais × 30 mercados</td>
+<td>Geração de conteúdo por segmento, com humano aprovando templates</td>
+</tr>
+<tr>
+<td>Ler milhões de sinais para achar quem está prestes a churnar</td>
+<td>Modelo de propensão alimentando o gatilho da campanha</td>
+</tr>
+<tr>
+<td>Testar 4 criativos por trimestre</td>
+<td>Geração e rotação contínua de variantes</td>
+</tr>
+<tr>
+<td>Suporte só existir em horário comercial em 8 idiomas</td>
+<td>Assistente conversacional para as dúvidas de cauda longa</td>
+</tr>
+<tr>
+<td>Analista lê 500 tickets para achar o padrão</td>
+<td>Clusterização e sumarização de texto aberto</td>
+</tr>
+</tbody>
+</table></div>
+<p>E <strong>sempre</strong> diga o outro lado — é literalmente um critério avaliado:</p>
+<blockquote>
+<p>"What I wouldn't hand to AI is the targeting rule and the eligibility threshold.
+At this scale a bad rule reaches millions of businesses before anyone notices,
+so I want that logic explicit, auditable, and reviewed by a human. I'd also
+keep a human in the loop on template approval per market — tone that reads fine
+in English can land badly in translation, and I've seen that go wrong."</p>
+</blockquote>
+<hr />
+<h2 id="ideation-case-trabalhado">Case trabalhado</h2>
+<blockquote>
+<p><strong>"Um novo produto B2B da Meta tem baixa adoção entre pequenos negócios que
+já anunciam. Como você cresce isso?"</strong></p>
+</blockquote>
+<details>
+<summary>Esqueleto de resposta (tente 30 min antes de abrir)</summary>
+
+**Clarificar (3 min).** "Baixo comparado a quê — a uma meta, a um produto
+parecido, ou a outro mercado? Adoção significa experimentar uma vez ou usar de
+forma recorrente? E o produto é auto-explicativo ou precisa de setup? Vou assumir
+que é baixo contra a meta, que adoção significa uso recorrente em 30 dias, e que
+tem algum setup envolvido."
+
+**Diagnóstico antes de ideias (3 min).** "Antes de gerar ideias eu quero saber
+onde exatamente as pessoas param, porque isso decide o tipo de ideia. Se elas não
+sabem que existe, é problema de alcance. Se sabem e não experimentam, é proposta
+de valor. Se experimentam e não voltam, é o produto ou a expectativa. As três
+levam a programas completamente diferentes — mandar mais email para um problema
+de retenção é queimar canal à toa. Vou estruturar as ideias cobrindo os três
+casos e depois digo qual dado me faria escolher."
+
+**Breadth (12 min), pelo funil:**
+
+*Conhecimento* — placement no Business Suite no momento em que o negócio já está
+fazendo a tarefa relacionada; prova social por vertical ("negócios como o seu");
+ativação da rede de agências e parceiros.
+
+*Consideração* — calculadora de valor com os dados da própria conta do negócio;
+comparação lado a lado com o que ele já faz hoje; teste sem compromisso.
+
+*Ativação* — setup pré-preenchido a partir do que já existe na conta (o maior
+ganho costuma estar aqui); redução do setup a um passo; um "primeiro valor" que
+chega em minutos e não em semanas.
+
+*Hábito* — resumo semanal de resultado; gatilho ligado ao ciclo natural do
+negócio, não ao calendário da Meta; alerta quando o produto teria ajudado e não
+foi usado.
+
+*Expansão* — quem adotou vira caso na vertical; comunidade e conteúdo por
+segmento.
+
+**Priorizar (5 min).** "Aposto no setup pré-preenchido. Se o padrão for o que eu
+espero — muita gente começa o setup e não termina — essa é a maior queda do funil,
+o custo marginal é quase zero, e não depende de comprar atenção. O dado que eu
+pediria antes de cravar: taxa de conclusão do setup e onde as pessoas abandonam."
+
+**Depth (12 min).** Insight: a barreira é esforço de configuração, não convicção.
+Mecânica: quando o negócio abre o produto pela primeira vez, tudo já vem
+preenchido com o que a conta dele já tem; ele revisa em vez de criar. Métrica:
+% que chega ao primeiro valor em 7 dias; guardrails: qualidade da configuração
+resultante e taxa de reversão. Teste: holdout de 20% por conta, 4 semanas.
+Escala: funciona em qualquer mercado porque usa os dados da própria conta, sem
+curadoria manual. IA: gera as sugestões iniciais por vertical; **não** decide o
+limiar de elegibilidade nem publica nada sem revisão do negócio. Risco: se a
+configuração automática for ruim, você piora a primeira impressão do produto e o
+churn fica pior que a não-adoção — por isso o guardrail de reversão é o número
+que eu olharia primeiro, antes até da métrica primária.
+
+**Fechamento.** "Se eu tivesse um trimestre: pré-preenchimento em teste na semana
+4, resumo semanal de valor em paralelo porque é barato, e o programa de agências
+só depois que eu souber que o produto retém — não faz sentido pedir para parceiro
+empurrar um produto que não segura o usuário."
+
+</details>
+
+<hr />
+<h2 id="ideation-frases-que-salvam">Frases que salvam</h2>
+<ul>
+<li>Travou: <em>"Let me take a different angle — instead of the funnel, let me think
+  about who else could deliver this message: partners, agencies, other businesses."</em></li>
+<li>Não sabe do produto: <em>"I don't know how this works at Meta specifically, so
+  I'll assume X because Y — tell me if that's off and I'll adjust."</em></li>
+<li>Perguntaram algo que parece uma correção: <em>"Good push — let me think about
+  that."</em> (Silêncio de 5 segundos é aceitável. Resposta apressada não.)</li>
+<li>Fechando: <em>"If I had one quarter and one engineer, here's the order I'd do it
+  in, and here's what would make me stop."</em></li>
+</ul>
+</section>
+<section id="p-contexto" class="doc" role="tabpanel" aria-labelledby="c-contexto" style="--hue: var(--ink-2)" hidden>
+  <div class="slug">O B2B da Meta</div>
+  <h1 class="doc-title">Contexto: o mundo B2B da Meta</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#contexto-o-que-o-time-faz-releia-isto-antes-de-ca">O que o time faz (releia isto antes de cada entrevista)</a></li><li><a href="#contexto-as-audi-ncias">As audiências</a></li><li><a href="#contexto-superf-cies-e-produtos-vocabul-rio">Superfícies e produtos (vocabulário)</a></li><li><a href="#contexto-m-tricas-que-voc-deve-conseguir-usar-sem">Métricas que você deve conseguir usar sem hesitar</a></li><li><a href="#contexto-ngulos-ai-native-para-ter-na-cabe-a">Ângulos AI-native para ter na cabeça</a></li><li><a href="#contexto-miss-o-e-valores">Missão e valores</a></li><li><a href="#contexto-contexto-que-rende-pontos-numa-conversa-">Contexto que rende pontos numa conversa de escala</a></li></ul></nav>
+<blockquote>
+<p><strong>Ressalva importante:</strong> este documento é vocabulário de trabalho, não fonte de
+verdade. Produtos e nomes mudam rápido e parte disso pode estar desatualizada.
+A Meta diz explicitamente: <em>"We are assessing how you think, not your subject
+matter expertise."</em> Use isto para <strong>estruturar</strong> raciocínio, e diga a premissa
+em voz alta quando não tiver certeza. Afirmar com confiança algo errado sobre o
+produto deles é pior do que dizer "não sei como isso funciona hoje, vou assumir
+X".</p>
+</blockquote>
+<hr />
+<h2 id="contexto-o-que-o-time-faz-releia-isto-antes-de-ca">O que o time faz (releia isto antes de cada entrevista)</h2>
+<blockquote>
+<p><em>"The Scaled Business Growth team designs data-driven programs that help
+millions of businesses discover, adopt, and maximize the value of Meta's
+products."</em></p>
+</blockquote>
+<p>Quatro movimentos, e eles se repetem em todas as quatro entrevistas:</p>
+<ol>
+<li><strong>Dimensionar</strong> — analisar dados e tendências para achar onde está a oportunidade</li>
+<li><strong>Desenhar</strong> — estratégia de marketing que funcione globalmente, não em um mercado</li>
+<li><strong>Experimentar</strong> — testar e iterar</li>
+<li><strong>Operacionalizar</strong> — transformar o que funcionou em programa que roda sozinho</li>
+</ol>
+<p>Três palavras-chave que devem aparecer nas suas respostas porque estão na
+descrição do time: <strong>scaled</strong> (funciona para milhões, não com curadoria manual),
+<strong>data-driven</strong> (você mostra o número que te fez decidir), <strong>journey</strong> (você pensa
+em etapas, não em campanhas isoladas).</p>
+<hr />
+<h2 id="contexto-as-audi-ncias">As audiências</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Audiência</th>
+<th>Quem é</th>
+<th>O que se quer dela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anunciantes</strong></td>
+<td>Negócios que já gastam</td>
+<td>Gastar melhor, adotar mais produtos, não churnar</td>
+</tr>
+<tr>
+<td><strong>Não-anunciantes</strong></td>
+<td>Negócios com presença orgânica que nunca anunciaram</td>
+<td>Primeira campanha</td>
+</tr>
+<tr>
+<td><strong>Desenvolvedores</strong></td>
+<td>Quem constrói sobre as plataformas da Meta</td>
+<td>Integrar, publicar, manter</td>
+</tr>
+<tr>
+<td><strong>Parceiros e agências</strong></td>
+<td>Quem gerencia contas de terceiros</td>
+<td>Alavanca de escala — um parceiro move centenas de negócios</td>
+</tr>
+</tbody>
+</table></div>
+<p>O corte anunciante vs. não-anunciante é o mais útil na hora de estruturar um
+case: os problemas são completamente diferentes (aquisição vs. expansão) e citar
+essa distinção mostra que você entendeu o escopo do time.</p>
+<hr />
+<h2 id="contexto-superf-cies-e-produtos-vocabul-rio">Superfícies e produtos (vocabulário)</h2>
+<ul>
+<li><strong>Meta Business Suite / Business Manager</strong> — onde negócios gerenciam presença,
+  mensagens e anúncios. É o hub, e por isso é o canal próprio mais valioso.</li>
+<li><strong>Ads Manager</strong> — criação e gestão de campanhas.</li>
+<li><strong>Advantage+ / automação de campanha</strong> — produtos que usam machine learning para
+  automatizar targeting, criativo e alocação de orçamento. Relevantíssimo para o
+  ângulo AI-native.</li>
+<li><strong>WhatsApp Business / API</strong> — canal de mensagens, enorme fora dos EUA.
+  Importante: WhatsApp é <em>o</em> canal de negócios no Brasil e na Índia — mercados
+  que aparecem em qualquer discussão de escala.</li>
+<li><strong>Instagram Business / Shops</strong> — perfil, catálogo, comércio.</li>
+<li><strong>Pixel / Conversions API</strong> — sinal de conversão do site do anunciante.</li>
+<li><strong>Catálogo e Dynamic Ads</strong> — anúncios gerados a partir de feed de produtos.</li>
+<li><strong>Graph API / Marketing API</strong> — a superfície de desenvolvedor.</li>
+</ul>
+<hr />
+<h2 id="contexto-m-tricas-que-voc-deve-conseguir-usar-sem">Métricas que você deve conseguir usar sem hesitar</h2>
+<h3>Funil do negócio</h3>
+<p>Elegível → cria conta → completa setup → <strong>primeira campanha</strong> → primeiro
+resultado → <strong>segunda campanha</strong> → uso recorrente → adota segundo produto</p>
+<p>O momento mais estudado nesse funil é o <strong>primeiro valor</strong> (time to first value):
+o intervalo entre o negócio começar e ele ver algo que o convence. Reduzir isso é
+quase sempre a alavanca de maior retorno em produtos B2B self-serve.</p>
+<h3>Métricas de negócio</h3>
+<ul>
+<li><strong>Anunciantes ativos</strong> (numa janela — 28 dias é o padrão)</li>
+<li><strong>Retenção</strong>: % que volta no período seguinte, por coorte</li>
+<li><strong>Adoção de produto</strong>: % da base elegível usando a feature</li>
+<li><strong>Gasto por anunciante</strong>, <strong>campanhas por anunciante</strong></li>
+<li><strong>Churn</strong> e <strong>ressurreição</strong> (voltou depois de sumir)</li>
+</ul>
+<h3>Métricas de programa de marketing</h3>
+<ul>
+<li>Alcance → entrega → abertura/visualização → clique → <strong>ação</strong> → <strong>incremental</strong></li>
+<li><strong>Incremental</strong> é a única que importa de verdade. Se você não tem holdout, você
+  não sabe o quanto do resultado teria acontecido de qualquer jeito. Dizer isso
+  numa entrevista vale muito.</li>
+<li><strong>Custo por ação incremental</strong> — a métrica de eficiência que permite comparar
+  programas diferentes.</li>
+<li><strong>Guardrails de canal</strong>: opt-out rate, taxa de descadastro, reclamação de spam.
+  Todo programa em escala tem esse custo escondido.</li>
+</ul>
+<hr />
+<h2 id="contexto-ngulos-ai-native-para-ter-na-cabe-a">Ângulos AI-native para ter na cabeça</h2>
+<p>O loop foi reconstruído em torno disso. Tenha 3 ou 4 exemplos concretos de onde
+IA muda o trabalho de um marketer em escala:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Aplicação</th>
+<th>O gargalo que ela remove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geração de criativo e copy por segmento</td>
+<td>Não dá para produzir 200 variantes à mão</td>
+</tr>
+<tr>
+<td>Modelo de propensão (quem vai churnar, quem vai adotar)</td>
+<td>Targeting deixa de ser regra fixa e passa a ser probabilidade</td>
+</tr>
+<tr>
+<td>Classificação de texto aberto em escala</td>
+<td>Ninguém lê 500 mil tickets ou comentários</td>
+</tr>
+<tr>
+<td>Assistente conversacional de onboarding</td>
+<td>Suporte deixa de ser limitado a horário e idioma</td>
+</tr>
+<tr>
+<td>Análise: da pergunta ao SQL</td>
+<td>O ciclo de investigação encurta de dias para horas</td>
+</tr>
+<tr>
+<td>Sumarização de resultado por segmento</td>
+<td>Relatório vira insight sem analista no meio</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>E o outro lado, que é critério avaliado:</strong> onde o julgamento humano tem que
+liderar. Tenha uma resposta pronta:</p>
+<ul>
+<li>Regras de elegibilidade e limiares — em escala, um erro atinge milhões antes de
+  alguém notar. Precisa ser explícito e auditável.</li>
+<li>Qualquer coisa com implicação de política, compliance ou dinheiro do cliente.</li>
+<li>Tom e nuance cultural por mercado — o que soa bem em inglês pode soar mal
+  traduzido.</li>
+<li>A pergunta em si. A IA responde bem a pergunta errada com a mesma confiança com
+  que responde a certa.</li>
+</ul>
+<hr />
+<h2 id="contexto-miss-o-e-valores">Missão e valores</h2>
+<p>Missão: <em>"build the future of human connection and the technology that makes it
+possible."</em></p>
+<p>Os valores mudam de formulação, mas a família é conhecida: mover rápido,
+construir coisas que ajudam pessoas a se conectar, ser direto e respeitar
+colegas, focar no impacto de longo prazo, viver no futuro, meta-mates.</p>
+<p>Não recite valores. <strong>Demonstre-os</strong> — especialmente "focus on long-term impact"
+(por isso guardrails e efeito de longo prazo importam mais que o número da semana)
+e "move fast" (por isso o trade-off entre geo holdout de 2 semanas e A/B perfeito
+de 8 semanas é uma resposta forte, não uma desculpa).</p>
+<hr />
+<h2 id="contexto-contexto-que-rende-pontos-numa-conversa-">Contexto que rende pontos numa conversa de escala</h2>
+<ul>
+<li><strong>Mercados emergentes dominam o volume.</strong> Brasil, Índia, Indonésia, México têm
+  bases enormes de pequenos negócios. Uma solução que só funciona em inglês e em
+  desktop não é uma solução escalável.</li>
+<li><strong>Mobile-first e mensagem-first.</strong> Em boa parte do mundo o negócio inteiro roda
+  no WhatsApp, no celular. Programas desenhados para email de desktop erram o
+  público.</li>
+<li><strong>A cauda longa é o produto.</strong> Milhões de negócios pequenos, cada um com pouco
+  gasto. Isso significa: nada de toque humano, tudo tem que ser self-serve,
+  automatizado e localizado. É a razão de ser do "Scaled" no nome do time.</li>
+</ul>
+</section>
+<section id="p-cola" class="doc" role="tabpanel" aria-labelledby="c-cola" style="--hue: var(--warn)" hidden>
+  <div class="slug">Dia da entrevista</div>
+  <h1 class="doc-title">dia da entrevista</h1>
+  <nav class="toc"><span class="toc-lbl">Nesta seção</span><ul><li><a href="#cola-antes-de-tudo-11-15-de-segunda">Antes de tudo (11:15 de segunda)</a></li><li><a href="#cola-vale-para-as-quatro-entrevistas">Vale para as quatro entrevistas</a></li><li><a href="#cola-12-00-execution-influence-victoria">12:00 · Execution Influence (Victoria)</a></li><li><a href="#cola-13-00-analysis-blair">13:00 · Analysis (Blair)</a></li><li><a href="#cola-14-00-ai-native-sql-colin">14:00 · AI-Native SQL (Colin)</a></li><li><a href="#cola-ter-a-12-00-growth-ideation-autumn">Terça 12:00 · Growth Ideation (Autumn)</a></li><li><a href="#cola-perguntas-para-o-final-escolha-2-diferen">Perguntas para o final (escolha 2, diferentes por entrevista)</a></li><li><a href="#cola-nos-15-minutos-entre-as-entrevistas">Nos 15 minutos entre as entrevistas</a></li><li><a href="#cola-quando-travar">Quando travar</a></li></ul></nav>
+<p>Leia só isto nos 5 minutos antes de cada call. Nada mais.</p>
+<hr />
+<h2 id="cola-antes-de-tudo-11-15-de-segunda">Antes de tudo (11:15 de segunda)</h2>
+<ul>
+<li>Zoom aberto, <strong>screen share testado</strong> (o guia avisa que o setup leva alguns minutos)</li>
+<li><strong>Filtro e fundo virtual DESLIGADOS</strong> — é regra explícita deles</li>
+<li>CoderPad aberto numa aba, já logado</li>
+<li>Água na mesa, celular no silencioso, notificações do computador desligadas</li>
+<li>Papel e caneta (para estruturar árvore de métricas enquanto fala)</li>
+<li>Nada de IA aberto exceto o assistente do próprio CoderPad na entrevista de SQL</li>
+</ul>
+<hr />
+<h2 id="cola-vale-para-as-quatro-entrevistas">Vale para as quatro entrevistas</h2>
+<ol>
+<li><strong>Estruture antes de responder.</strong> Pedir um minuto é permitido e recomendado.</li>
+<li><strong>Diga o plano antes de executá-lo.</strong> "Here's how I'd approach this..."</li>
+<li><strong>"Eu", não "nós"</strong>, quando descrever o que você fez.</li>
+<li><strong>Todo número tem um "so what".</strong> Não pare no número.</li>
+<li><strong>Diga a premissa quando não souber.</strong> Nunca invente com confiança.</li>
+<li><strong>Feche em 3 frases.</strong> O que está acontecendo, o que fazer, o que não sei ainda.</li>
+<li><strong>Pergunta do entrevistador ≠ você errou.</strong> <em>"If we ask questions it doesn't
+   mean you are going down the wrong path."</em> Respire, considere de verdade.</li>
+</ol>
+<hr />
+<h2 id="cola-12-00-execution-influence-victoria">12:00 · Execution Influence (Victoria)</h2>
+<p><strong>STAR: 15s / 15s / 60s / 30s.</strong> Cronometre mentalmente. Se passar de 2 min, corte.</p>
+<p>Suas 8 histórias, pelos apelidos:
+1. <strong><em>_</em></strong><strong><em>_</em></strong><strong>  (impacto ponta a ponta)
+2. <strong><em>_</em></strong><strong><em>_</em></strong></strong>  (influência sem autoridade)
+3. <strong><em>_</em></strong><strong><em>_</em></strong><strong>  (discordância)
+4. <strong><em>_</em></strong><strong><em>_</em></strong></strong>  (resultado misto)
+5. <strong><em>_</em></strong><strong><em>_</em></strong><strong>  (ambiguidade)
+6. <strong><em>_</em></strong><strong><em>_</em></strong></strong>  (IA acelerou)
+7. <strong><em>_</em></strong><strong><em>_</em></strong><strong>  (IA errou, julgamento venceu)
+8. <strong><em>_</em></strong><strong><em>_</em></strong></strong>  (comunicação para públicos diferentes)</p>
+<p>Situacional → <strong>pergunta · critério · ação · ressalva</strong>.</p>
+<p>Result sempre com número.</p>
+<hr />
+<h2 id="cola-13-00-analysis-blair">13:00 · Analysis (Blair)</h2>
+<p><strong>Ordem:</strong> clarificar → estruturar em voz alta → árvore de métricas → priorizar
+com dados → desenhar medição → recomendar.</p>
+<p>Árvore multiplicativa, nunca lista:
+<code>resultado = base × taxa × taxa × valor médio</code></p>
+<p>Experimento: hipótese · unidade de aleatorização · métrica primária · guardrails ·
+MDE · duração · critério de decisão.</p>
+<p>Sem A/B possível → <strong>geo holdout · switchback · diff-in-diff · synthetic control</strong>.</p>
+<p>Frase de ouro: <em>"Before running it, what lift would actually be worth shipping?"</em></p>
+<p>Não esqueça: <strong>guardrails</strong>. Todo programa de marketing tem custo de canal.</p>
+<hr />
+<h2 id="cola-14-00-ai-native-sql-colin">14:00 · AI-Native SQL (Colin)</h2>
+<p><strong>Ordem:</strong> escopo → dimensionar → segmentar → <strong>DQ checks</strong> → porquê → so what.</p>
+<p>Antes de qualquer JOIN: <em>"what's the grain of this table?"</em></p>
+<p>Antes de todo Run: <strong>diga o que espera ver</strong>.</p>
+<p>DQ checks (rode antes de concluir):
+duplicata de chave · órfãos no join · partição vazia · timestamp impossível ·
+janela final parcial</p>
+<p>Quando a IA errar → explique <strong>por que</strong> errou, não repromptar cego. Isso é
+critério avaliado, não acidente.</p>
+<p>Achou uma causa? <strong>Procure a segunda.</strong> Quase sempre tem.</p>
+<p><code>ROWS BETWEEN n PRECEDING AND 1 PRECEDING</code> — não vaze o futuro para o passado.</p>
+<p>Fechamento: número → ação com dono → ressalva + o teste que resolveria.</p>
+<hr />
+<h2 id="cola-ter-a-12-00-growth-ideation-autumn">Terça 12:00 · Growth Ideation (Autumn)</h2>
+<p><strong>Abrir e depois fechar.</strong> Breadth primeiro, depth depois, com transição explícita.</p>
+<p>Anuncie o eixo antes de listar: funil · alavancas · canal · segmento ·
+fricção vs. motivação.</p>
+<p>Meta: <strong>8–12 ideias</strong> organizadas, depois <strong>1 ideia</strong> desenvolvida em 6 partes:
+insight · mecânica · métrica · teste · <strong>escala</strong> · risco.</p>
+<p>"Scaled" está no nome do time — se a ideia precisa de curadoria manual, explique
+como automatizar.</p>
+<p>IA amarrada a uma restrição específica + <strong>onde o humano tem que decidir</strong>.</p>
+<p>Invente números e diga que inventou.</p>
+<hr />
+<h2 id="cola-perguntas-para-o-final-escolha-2-diferen">Perguntas para o final (escolha 2, diferentes por entrevista)</h2>
+<ul>
+<li>"O que diferencia alguém que vai bem nesse time de alguém que vai excepcionalmente bem?"</li>
+<li>"Onde é mais difícil hoje: achar a oportunidade ou operacionalizar o que funciona?"</li>
+<li>"Como vocês decidem quando um programa que funcionou num mercado vira global?"</li>
+<li>"O que mudou no dia a dia do time nos últimos 12 meses por causa de IA?"</li>
+<li>"Onde a linha entre esse time e data science fica borrada?"</li>
+<li>"Se eu entrasse amanhã, qual seria o primeiro problema na minha mesa?"</li>
+</ul>
+<hr />
+<h2 id="cola-nos-15-minutos-entre-as-entrevistas">Nos 15 minutos entre as entrevistas</h2>
+<p>Levante da cadeira. Ande. Beba água. <strong>Não revise nada</strong> nos primeiros 10 minutos —
+o cansaço vem de não desligar, não de não saber. Nos últimos 3, leia só a seção
+da próxima entrevista aqui em cima.</p>
+<p>Se uma entrevista correr mal, ela acabou. São quatro avaliadores independentes e
+a próxima não sabe de nada. Feche a aba mentalmente.</p>
+<hr />
+<h2 id="cola-quando-travar">Quando travar</h2>
+<ul>
+<li><strong>Não sei o produto:</strong> "I don't know how that works at Meta today — I'll assume
+  X because Y, correct me if that's off."</li>
+<li><strong>Não sei por onde começar:</strong> "Let me take a minute to structure this."</li>
+<li><strong>Perdi o fio:</strong> "Let me step back and summarize where I am: I've established
+  A and B, and the open question is C."</li>
+<li><strong>Errei uma conta:</strong> "That's wrong — let me redo it." E redo. Sem pedir
+  desculpa três vezes.</li>
+<li><strong>Silêncio pesado:</strong> silêncio de 5–10 segundos pensando é profissional.
+  Preencher com barulho não é.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Os cases trabalhados estão dobrados — tente resolver antes de abrir. O dataset executável do case de notificações está no repositório, em <code>docs/meta-sbg-interview-prep/practice/</code>.</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  function show(tab, rolar) {
+    tabs.forEach(function (t) {
+      var doc = document.getElementById(t.getAttribute('aria-controls'));
+      var ativo = t === tab;
+      t.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      doc.hidden = !ativo;
+      if (ativo) { doc.classList.remove('doc'); void doc.offsetWidth; doc.classList.add('doc'); }
+    });
+    if (rolar !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { localStorage.setItem('sbg-doc', tab.id); } catch (e) {}
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var prox = tabs[(i + d + tabs.length) % tabs.length];
+      prox.focus(); show(prox);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var alvo = document.getElementById(a.getAttribute('data-goto'));
+    if (alvo) show(alvo);
+  });
+  try {
+    var salvo = localStorage.getItem('sbg-doc');
+    if (salvo) {
+      var t = document.getElementById(salvo);
+      if (t) show(t, false);
+    }
+  } catch (e) {}
+})();
+</script>
