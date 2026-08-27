@@ -60,7 +60,7 @@ export const CASES: InterviewCase[] = [
     context: [
       "Você é analista do time de Scaled Business Growth. As notificações são o principal canal para levar SMBs a adotar produtos de anúncio.",
       "O PM te chamou hoje de manhã: 'os envios caíram, precisamos saber até a tarde se é problema nosso'.",
-      "Você tem acesso as tabelas: notifications_sent, notification_events, notification_settings, users, sessions, ad_spend, campaigns.",
+      "Você tem acesso às tabelas: notifications_sent, notification_events, notification_settings, users, sessions, ad_spend, campaigns.",
     ],
     phases: [
       {
