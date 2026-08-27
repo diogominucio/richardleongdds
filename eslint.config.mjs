@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored sql.js runtime, served as-is to the browser.
+    "public/sqljs/**",
   ]),
 ]);
 

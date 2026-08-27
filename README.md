@@ -205,6 +205,43 @@ Add your images to the `public` folder:
 - [x] Color contrast ratios (4.5:1 minimum)
 - [x] Minimum 16px font size
 
+## Treinador de entrevista AI-Native SQL (`/sql-trainer`)
+
+Rota independente da landing page (`src/app/sql-trainer/`), pensada para estudar no
+celular. Um SQLite completo roda no navegador via WebAssembly, então todo SQL do app
+é executado de verdade — sem backend e sem rede depois do primeiro carregamento.
+
+**O que tem**
+
+| Aba | Conteúdo |
+| --- | --- |
+| Início | Progresso, os 4 eixos de avaliação e planos de estudo de 1, 3 e 7 dias |
+| Base | 13 módulos de fundamentos de SQL, com exemplos executáveis |
+| Drills | 30 exercícios corrigidos automaticamente contra o gabarito |
+| Cases | 5 simulados cronometrados de 30–45 min, com roteiro por minuto e autoavaliação |
+| IA | Prompts prontos, regras de validação e 6 queries com bug plantado para caçar |
+| SQL | Playground livre com navegador de schema |
+| Cards | 34 flashcards de revisão rápida |
+
+**Como a correção dos exercícios funciona.** `checkAnswer` (em `src/sql-trainer/lib/db.ts`)
+executa a query do usuário e o gabarito no mesmo banco e compara os conjuntos de
+resultado. Nomes de coluna são ignorados; a ordem das linhas só conta nos exercícios
+marcados com `orderMatters`. Qualquer caminho que chegue ao mesmo resultado é aceito.
+
+**A base de dados.** `src/sql-trainer/lib/dataset.ts` gera ~32 mil notificações, 900 contas
+de negócio e 4 meses de eventos a partir de um PRNG com semente fixa — a base é idêntica
+em todo aparelho. Ela contém dois eventos narrativos (um bug de logging em 2025-06-10 e
+uma campanha que triplicou o opt-out em abril) e sete defeitos de qualidade plantados de
+propósito: linhas duplicadas, timestamps no futuro, FKs órfãs, casing inconsistente,
+NULLs, durações negativas e ausência de linha onde se esperaria zero.
+
+**Runtime SQLite.** `public/sqljs/` contém o sql.js 1.13 (`sql-wasm.js` + `sql-wasm.wasm`)
+carregado sob demanda por `<script>`, fora do bundle. O seed é executado em lotes pequenos:
+um único `exec()` com o script inteiro estoura a pilha do WebAssembly.
+
+O progresso fica em `localStorage`, por aparelho. A rota é `noindex`.
+
+
 ## License
 
 Private - All rights reserved.
