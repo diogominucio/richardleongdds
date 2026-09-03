@@ -210,4 +210,22 @@ export const FLASHCARDS: Flashcard[] = [
     front: "Por que DATE(sent_at) = '2025-06-10' é ruim no filtro?",
     back: "Função aplicada na coluna impede o uso do índice. Prefira sent_at >= '2025-06-10' AND sent_at < '2025-06-11'.",
   },
+  {
+    id: "f35",
+    tag: "AI",
+    front: "Modelo rápido ou modelo de raciocínio?",
+    back: "Rápido para trabalho mecânico (escrever SQL que você já descreveu, sintaxe, dialeto, polir texto). De raciocínio para decisão (plano de análise, auditar query complexa, ordenar cortes, atacar a própria conclusão).",
+  },
+  {
+    id: "f36",
+    tag: "AI",
+    front: "Quando escalar para um modelo mais forte?",
+    back: "Quando o rápido errar duas vezes seguidas, ou quando a pergunta for de desenho e não de sintaxe. Comece sempre no rápido — e narre a troca em voz alta.",
+  },
+  {
+    id: "f37",
+    tag: "AI",
+    front: "O que trocar de modelo custa?",
+    back: "Normalmente zera o contexto da conversa. Tenha o prompt de ancoragem de schema à mão para recolar, e não troque no meio de um raciocínio só por ansiedade.",
+  },
 ];

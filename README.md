@@ -219,9 +219,9 @@ celular. Um SQLite completo roda no navegador via WebAssembly, então todo SQL d
 | Base | 13 módulos de fundamentos de SQL, com exemplos executáveis |
 | Drills | 30 exercícios corrigidos automaticamente contra o gabarito |
 | Cases | 5 simulados cronometrados de 30–45 min, com roteiro por minuto e autoavaliação |
-| IA | Prompts prontos, regras de validação e 6 queries com bug plantado para caçar |
+| IA | Guia de escolha do modelo por tarefa, 15 prompts em português e inglês, regras de validação e 6 queries com bug plantado para caçar |
 | SQL | Playground livre com navegador de schema |
-| Cards | 34 flashcards de revisão rápida |
+| Cards | 37 flashcards de revisão rápida |
 
 **Como a correção dos exercícios funciona.** `checkAnswer` (em `src/sql-trainer/lib/db.ts`)
 executa a query do usuário e o gabarito no mesmo banco e compara os conjuntos de
