@@ -225,7 +225,7 @@ export const FLASHCARDS: Flashcard[] = [
   {
     id: "f37",
     tag: "AI",
-    front: "O que trocar de modelo custa?",
-    back: "Normalmente zera o contexto da conversa. Tenha o prompt de ancoragem de schema à mão para recolar, e não troque no meio de um raciocínio só por ansiedade.",
+    front: "O que viaja quando você troca de modelo no CoderPad?",
+    back: "Tudo que está escrito no arquivo — o assistente lê o pad. O que não viaja é o que só existiu no chat, principalmente a saída das queries, que vive no painel de execução. Cole as linhas-chave de cada resultado no arquivo como comentário.",
   },
 ];

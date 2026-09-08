@@ -60,7 +60,7 @@ export const MODEL_PICKS: ModelPick[] = [
 
 export const MODEL_RULES: string[] = [
   "Comece no rápido. Escale para o de raciocínio quando o rápido errar duas vezes seguidas ou quando a pergunta for de desenho, não de sintaxe.",
-  "Trocar de modelo costuma zerar o contexto da conversa. Tenha o prompt de ancoragem de schema à mão para recolar — é o primeiro da lista abaixo.",
+  "O arquivo é o contexto, o chat não é: o assistente lê o pad, então schema e queries viajam com você quando troca de modelo. O que não viaja é a saída das queries — cole as linhas-chave no arquivo como comentário.",
   "Modelo forte não conserta prompt ruim. Se a resposta veio errada, releia o seu pedido antes de culpar o modelo.",
   "Não fique trocando de modelo no meio de um raciocínio só por ansiedade: cada troca custa contexto e tempo de relógio.",
 ];
